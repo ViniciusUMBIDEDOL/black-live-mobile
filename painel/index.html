@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel | Black Live Mobile</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0b">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<p class="demo">Painel de demonstração com dados fictícios. Nada aqui é enviado ou salvo.</p>
+
+<!-- LOGIN -->
+<main class="view view--login" data-view="login" hidden>
+  <a class="brand" href="../">Black Live Mobile</a>
+  <form class="card login" id="login-form">
+    <h1>Entrar no painel</h1>
+    <label>E-mail<input type="email" name="email" autocomplete="off" placeholder="voce@email.com" required></label>
+    <label>Senha<input type="password" name="senha" autocomplete="off" placeholder="••••••••" required></label>
+    <button class="btn btn--accent" type="submit">Entrar</button>
+    <p class="muted">Não tem conta? <a href="?view=purchase">Assinar ou testar 2 dias</a></p>
+    <button class="btn btn--ghost" type="button" data-go="dash">Ver o painel demo sem entrar</button>
+  </form>
+</main>
+
+<!-- COMPRA -->
+<main class="view view--buy" data-view="purchase" hidden>
+  <a class="brand" href="../">Black Live Mobile</a>
+  <div class="card buy">
+    <h1>Escolha o plano</h1>
+    <div class="buy__plans" role="radiogroup" aria-label="Plano" id="buy-plans"></div>
+    <div class="buy__row">
+      <span>Celulares</span>
+      <div class="stepper"><button type="button" data-q="-1" aria-label="Menos um">−</button><output id="buy-qty">1</output><button type="button" data-q="1" aria-label="Mais um">+</button></div>
+    </div>
+    <div class="buy__row">
+      <span>Pagamento</span>
+      <div class="seg" role="radiogroup" aria-label="Forma de pagamento">
+        <button type="button" class="is-on" aria-pressed="true">Pix</button><button type="button" aria-pressed="false">Cartão</button><button type="button" aria-pressed="false">Apple Pay</button><button type="button" aria-pressed="false">Google Pay</button>
+      </div>
+    </div>
+    <div class="buy__total"><span>Total</span><b id="buy-total">US$ 359,88</b></div>
+    <button class="btn btn--accent" type="button" id="buy-go">Continuar para o pagamento</button>
+    <p class="muted" id="buy-note">Preço em dólar. Pagamento pela Stripe. 7 dias para desistir com reembolso.</p>
+  </div>
+</main>
+
+<!-- PAINEL -->
+<div class="view app" data-view="dash" hidden>
+  <aside class="side">
+    <a class="brand brand--side" href="../">Black Live Mobile</a>
+    <nav aria-label="Painel">
+      <button class="side__item is-on" data-tab="celulares">Celulares</button>
+      <button class="side__item" data-tab="grupos">Grupos</button>
+      <button class="side__item" data-tab="automacoes">Automações</button>
+      <button class="side__item" data-tab="apps">Apps</button>
+      <button class="side__item" data-tab="drive">Drive</button>
+      <button class="side__item" data-tab="equipe">Equipe</button>
+      <button class="side__item" data-tab="saldo">Saldo</button>
+    </nav>
+    <div class="side__foot">
+      <p class="muted">Saldo</p>
+      <p class="side__bal">US$ 84,20</p>
+      <a class="btn btn--accent btn--sm" href="?view=purchase">Novo celular</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1 id="tab-title">Celulares</h1>
+      <div class="top__right"><span class="muted">ana@exemplo.com</span><button class="btn btn--ghost btn--sm" data-go="login">Sair</button></div>
+    </header>
+
+    <!-- Celulares -->
+    <section class="tab" data-tab-panel="celulares">
+      <div class="stats">
+        <div class="stat"><b>7</b><span>ao vivo</span></div>
+        <div class="stat"><b>8</b><span>celulares</span></div>
+        <div class="stat"><b>2</b><span>vencendo</span></div>
+        <div class="stat stat--warn"><b>1</b><span>precisa de atenção</span></div>
+      </div>
+      <div class="split">
+        <div class="card list">
+          <table>
+            <thead><tr><th>Celular</th><th>País</th><th>Status</th><th>Vence</th></tr></thead>
+            <tbody id="phones"></tbody>
+          </table>
+        </div>
+        <div class="card detail" id="detail"></div>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="grupos" hidden>
+      <div class="card"><h2>Grupos</h2>
+        <ul class="rows">
+          <li><span>Lives noite</span><span class="muted">6 celulares · sincronia ligada</span><button class="btn btn--ghost btn--sm">Abrir</button></li>
+          <li><span>Afiliados MX</span><span class="muted">3 celulares</span><button class="btn btn--ghost btn--sm">Abrir</button></li>
+          <li><span>Testes</span><span class="muted">1 celular</span><button class="btn btn--ghost btn--sm">Abrir</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="automacoes" hidden>
+      <div class="card"><h2>Automações</h2>
+        <ul class="rows">
+          <li><span>Aquecer conta nova</span><span class="ok">Rodando · 8 celulares</span><button class="btn btn--ghost btn--sm">Parar</button></li>
+          <li><span>Postar vídeo do drive</span><span class="muted">Agendado · 19h00</span><button class="btn btn--ghost btn--sm">Editar</button></li>
+          <li><span>Responder comentários</span><span class="ok">Rodando · 3 celulares</span><button class="btn btn--ghost btn--sm">Parar</button></li>
+          <li><span>Limpar cache dos apps</span><span class="muted">Concluído · 16 de 16</span><button class="btn btn--ghost btn--sm">Rodar de novo</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="apps" hidden>
+      <div class="card"><h2>Apps prontos</h2>
+        <div class="chips">
+          <span>TikTok</span><span>TikTok Shop</span><span>Shopee</span><span>Mercado Livre</span><span>Instagram</span><span>WhatsApp</span><span>Kwai</span><span>Facebook</span><span>YouTube</span><span>Telegram</span><span>Pinterest</span><span>CapCut</span>
+        </div>
+        <p class="muted">212 apps em 6 categorias. Instale em um celular ou no grupo inteiro.</p>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="drive" hidden>
+      <div class="card"><h2>Drive · 12,4 de 20 GB</h2>
+        <div class="meter"><i style="width:62%"></i></div>
+        <ul class="rows">
+          <li><span>live-promo-sexta.mp4</span><span class="muted">1,8 GB</span><button class="btn btn--ghost btn--sm">Usar na live</button></li>
+          <li><span>vitrine-verao.mov</span><span class="muted">940 MB</span><button class="btn btn--ghost btn--sm">Usar na live</button></li>
+          <li><span>unboxing-kit.m4v</span><span class="muted">412 MB</span><button class="btn btn--ghost btn--sm">Usar na live</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="equipe" hidden>
+      <div class="card"><h2>Equipe</h2>
+        <ul class="rows">
+          <li><span>Marina R.</span><span class="muted">Administra · todos os celulares</span><button class="btn btn--ghost btn--sm">Editar</button></li>
+          <li><span>João P.</span><span class="muted">Opera lives · 4 celulares</span><button class="btn btn--ghost btn--sm">Editar</button></li>
+          <li><span>Carla L.</span><span class="muted">Só vê a tela · 1 celular</span><button class="btn btn--ghost btn--sm">Editar</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab" data-tab-panel="saldo" hidden>
+      <div class="card"><h2>Saldo · US$ 84,20</h2>
+        <div class="chips chips--pick"><span>US$ 50</span><span class="is-on">US$ 100</span><span>US$ 250</span><span>US$ 500</span><span>US$ 1.000</span></div>
+        <p class="muted">Use o saldo para celulares, renovações, proxies e espaço extra.</p>
+        <button class="btn btn--accent">Adicionar US$ 100</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../js/config.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
