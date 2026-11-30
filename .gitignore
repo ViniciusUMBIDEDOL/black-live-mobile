@@ -2,3 +2,4 @@
 NUVEM-backend-*/
 .agents/
 .claude/
+.wrangler/
