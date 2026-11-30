@@ -2,9 +2,9 @@
 // Os botões da página usam data-action="..." e recebem o link correspondente de LINKS.
 window.BLM_CONFIG = {
   LINKS: {
-    // Por enquanto apontam para o painel demo (pasta /painel). Troque pela URL real quando o back end subir.
-    login: 'painel/',            // ex.: 'https://app.seudominio.com/'
-    purchase: 'painel/?view=purchase', // ex.: 'https://app.seudominio.com/?view=purchase'
+    // Painel (back end na Cloudflare). Quando comprar o domínio, troque só esta base.
+    login: 'https://black-live-mobile-app.rodas75-fsa.workers.dev/login',
+    purchase: 'https://black-live-mobile-app.rodas75-fsa.workers.dev/checkout', // os botões de plano somam ?plan=…&qty=1
     'play-store': '#',
     'app-store': '#',
     'delete-account': '#',
