@@ -52,7 +52,7 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 
 /* Logo: BLACK [LIVE] MOBILE */
 .logo { display: inline-flex; align-items: center; gap: 12px; }
-.logo__img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: #000; }
+.logo__img { width: 46px; height: 46px; object-fit: contain; padding: 3px; border-radius: 12px; background: #f4f4f6; border: 1px solid var(--line); }
 .wm { display: inline-flex; align-items: center; gap: 5px; font-weight: 900; letter-spacing: .02em; font-size: 17px; line-height: 1; }
 .wm__box { background: var(--red); color: #fff; padding: 3px 6px 2px; }
 .wm--sm { font-size: 13px; gap: 4px; }
@@ -72,13 +72,13 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 13
 /* Hero */
 .hero { position: relative; padding: 64px 0 0; overflow: hidden; background: radial-gradient(1200px 600px at 50% -10%, #1f1f26 0%, var(--bg) 60%); }
 .clouds { position: absolute; inset: 0; pointer-events: none; }
-.cloud { position: absolute; height: auto; opacity: .12; }
-.cloud--big { width: 300px; }
-.cloud--small { width: 140px; opacity: .08; }
-.cloud--r { right: -40px; top: 150px; transform: rotate(14deg); }
-.cloud--l { left: -40px; top: 150px; transform: rotate(-14deg); }
-.cloud--tl { left: 220px; top: 40px; transform: rotate(-24deg); }
-.cloud--br { right: 220px; top: 40px; transform: rotate(24deg); }
+.cloud { position: absolute; height: auto; }
+.cloud--big { width: 320px; }
+.cloud--small { width: 150px; opacity: .85; }
+.cloud--r { right: -60px; top: 170px; transform: rotate(12deg); }
+.cloud--l { left: -60px; top: 170px; transform: rotate(-12deg); }
+.cloud--tl { left: 220px; top: 40px; transform: rotate(-20deg); }
+.cloud--br { right: 220px; top: 40px; transform: rotate(20deg); }
 @media (max-width: 1100px) { .cloud--small { display: none; } }
 @media (max-width: 860px) { .cloud--big { width: 170px; top: 40px; } .cloud--r { right: -80px; } .cloud--l { left: -80px; } }
 .hero__in { position: relative; text-align: center; display: grid; justify-items: center; }
@@ -551,9 +551,7 @@ footer.site { padding: 0 0 40px; }
 [data-theme="light"] header.site { background: rgba(255, 255, 255, .88); }
 [data-theme="light"] .hero { background: radial-gradient(1100px 560px at 50% -10%, #ffe4eb 0%, #fff 62%); }
 /* o mesmo rato preto nas duas versões */
-[data-theme="light"] .cloud { filter: brightness(0); opacity: .07; }
-[data-theme="light"] .cloud--small { opacity: .05; }
-@media (max-width: 860px) { .cloud { opacity: .09; } }
+@media (max-width: 860px) { .cloud { opacity: .5; } }
 [data-theme="light"] .eyebrow:not(.eyebrow--center):not(.eyebrow--muted) { color: #e3163f; }
 [data-theme="light"] .btn--light:hover { background: #e9e9ee; border-color: #c9c9d2; }
 [data-theme="light"] .pcard.is-sel, [data-theme="light"] .tabs button:hover, [data-theme="light"] .acc details[open] { border-color: #b8b8c2; }
