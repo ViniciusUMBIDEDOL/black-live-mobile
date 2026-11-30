@@ -550,12 +550,11 @@ footer.site { padding: 0 0 40px; }
 }
 [data-theme="light"] header.site { background: rgba(255, 255, 255, .88); }
 [data-theme="light"] .hero { background: radial-gradient(1100px 560px at 50% -10%, #ffe4eb 0%, #fff 62%); }
-.cloud--lt { display: none; }
-[data-theme="light"] .cloud:not(.cloud--lt) { display: none; }
-[data-theme="light"] .cloud--lt { display: block; opacity: 1; filter: brightness(.6) contrast(1.2); }
-[data-theme="light"] .cloud--lt.cloud--small { opacity: .75; }
-@media (max-width: 1100px) { [data-theme="light"] .cloud--lt.cloud--small { display: none; } }
-@media (max-width: 860px) { [data-theme="light"] .cloud--lt { opacity: .4; } }
+/* o mesmo rato preto nas duas versões */
+.cloud { opacity: 1; }
+.cloud--small { opacity: .75; }
+[data-theme="light"] .cloud { filter: brightness(.6) contrast(1.2); }
+@media (max-width: 860px) { .cloud { opacity: .45; } }
 [data-theme="light"] .eyebrow:not(.eyebrow--center):not(.eyebrow--muted) { color: #e3163f; }
 [data-theme="light"] .btn--light:hover { background: #e9e9ee; border-color: #c9c9d2; }
 [data-theme="light"] .pcard.is-sel, [data-theme="light"] .tabs button:hover, [data-theme="light"] .acc details[open] { border-color: #b8b8c2; }
