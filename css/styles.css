@@ -73,12 +73,12 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(11, 11, 13
 .hero { position: relative; padding: 64px 0 0; overflow: hidden; background: radial-gradient(1200px 600px at 50% -10%, #1f1f26 0%, var(--bg) 60%); }
 .clouds { position: absolute; inset: 0; pointer-events: none; }
 .cloud { position: absolute; height: auto; opacity: .5; }
-.cloud--big { width: 360px; }
-.cloud--small { width: 170px; opacity: .35; }
+.cloud--big { width: 360px; z-index: 1; }
+.cloud--small { width: 150px; opacity: .35; }
 .cloud--r { right: -50px; top: 110px; transform: rotate(-6deg); }
 .cloud--l { left: -50px; top: 110px; transform: scaleX(-1) rotate(-6deg); }
-.cloud--tl { left: 210px; top: 30px; transform: scaleX(-1) rotate(8deg); }
-.cloud--br { right: 210px; top: 30px; transform: rotate(8deg); }
+.cloud--tl { left: 260px; top: 16px; transform: scaleX(-1) rotate(8deg); }
+.cloud--br { right: 260px; top: 16px; transform: rotate(8deg); }
 @media (max-width: 1100px) { .cloud--small { display: none; } }
 @media (max-width: 860px) { .cloud { opacity: .3; } .cloud--big { width: 200px; top: 60px; } .cloud--r { right: -80px; } .cloud--l { left: -80px; } }
 .hero__in { position: relative; text-align: center; display: grid; justify-items: center; }
@@ -553,7 +553,7 @@ footer.site { padding: 0 0 40px; }
 /* o mesmo rato preto nas duas versões */
 .cloud { opacity: 1; }
 .cloud--small { opacity: .75; }
-[data-theme="light"] .cloud { filter: brightness(.6) contrast(1.2); }
+[data-theme="light"] .cloud { filter: brightness(.8) contrast(1.1); }
 @media (max-width: 860px) { .cloud { opacity: .45; } }
 [data-theme="light"] .eyebrow:not(.eyebrow--center):not(.eyebrow--muted) { color: #e3163f; }
 [data-theme="light"] .btn--light:hover { background: #e9e9ee; border-color: #c9c9d2; }
