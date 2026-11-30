@@ -8,8 +8,8 @@
   const root = document.documentElement;
   const syncTheme = () => $$('[data-theme-toggle]').forEach((b) => {
     const light = root.dataset.theme === 'light';
-    b.setAttribute('aria-label', light ? 'Mudar para versão escura' : 'Mudar para versão branca');
-    b.title = b.getAttribute('aria-label');
+    b.setAttribute('aria-checked', String(light));
+    b.title = light ? 'Versão branca (clique para a preta)' : 'Versão preta (clique para a branca)';
   });
   $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
     const light = root.dataset.theme !== 'light';

@@ -522,12 +522,15 @@ footer.site { padding: 0 0 40px; }
 .gsec { margin-top: 64px; }
 .gsec h2 { font-size: 28px; letter-spacing: -.02em; margin-bottom: 18px; }
 
-/* ---------- Botão de tema ---------- */
-.theme { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font-size: 19px; transition: background-color .2s; }
-.theme:hover { background: var(--card-2); }
-.theme .i-moon { display: none; }
-[data-theme="light"] .theme .i-sun { display: none; }
-[data-theme="light"] .theme .i-moon { display: block; }
+/* ---------- Chave de tema: lua (escuro) | sol (branco) ---------- */
+.theme { position: relative; display: flex; align-items: center; width: 72px; height: 38px; padding: 0 3px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); cursor: pointer; flex: none; }
+.theme__knob { position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: var(--pink); box-shadow: 0 4px 10px -4px rgba(254, 44, 85, .8); transition: transform .28s cubic-bezier(.22, 1, .36, 1); }
+.theme__i { position: relative; z-index: 1; width: 32px; height: 30px; display: grid; place-items: center; font-size: 15px; color: var(--muted); transition: color .2s; }
+.theme__moon { color: #fff; }
+[data-theme="light"] .theme__knob { transform: translateX(32px); }
+[data-theme="light"] .theme__moon { color: var(--muted); }
+[data-theme="light"] .theme__sun { color: #fff; }
+.theme:hover { border-color: var(--pink); }
 
 /* ---------- Versão branca ---------- */
 [data-theme="light"] {

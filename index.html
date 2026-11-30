@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="assets/rato-icon.jpg">
 <script>try{if(localStorage.getItem('blm-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -71,7 +71,7 @@
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <div class="site__actions">
-      <button class="theme" type="button" data-theme-toggle aria-label="Mudar para versão branca"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Versão branca" data-theme-toggle><span class="theme__knob"></span><span class="theme__i theme__moon"><svg><use href="#i-moon"/></svg></span><span class="theme__i theme__sun"><svg><use href="#i-sun"/></svg></span></button>
       <a class="btn btn--ghost" href="#" data-action="login">Entrar</a>
       <a class="btn btn--pink" href="#" data-action="purchase">Assinar</a>
     </div>
@@ -856,7 +856,7 @@
   </div>
 </footer>
 
-<script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
