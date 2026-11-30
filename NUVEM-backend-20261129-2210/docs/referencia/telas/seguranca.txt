@@ -1,0 +1,50 @@
+URL: https://app.celularnanuvem.com/commercial-mfa-panel.html?manage=1#return_to=%2F%3Fview%3Dandroid&locale=pt-BR
+
+Idioma
+PT
+Português (Brasil)
+ไทย
+Bahasa Melayu
+Tiếng Việt
+Filipino
+English (Philippines)
+Celular na Nuvem
+
+Segurança da conta
+
+Chaves de acesso
+
+Entre sem senha usando Face ID, Touch ID ou o desbloqueio do seu dispositivo.
+
+Entre de novo na sua conta para adicionar ou remover uma chave de acesso.
+
+Verificação em duas etapas
+
+Escolha como receber o código quando for preciso confirmar uma entrada.
+
+Você usa um código enviado ao seu e-mail.
+
+Código por e-mail
+Em uso
+
+Enviamos um código de 6 números para o seu e-mail.
+
+App autenticador
+Desligado
+
+Use o Google Authenticator, o Microsoft Authenticator ou outro app de códigos. O código muda a cada 30 segundos e funciona até sem internet.
+
+Ativar app autenticador
+Para mudar, pedimos sua senha e o código atual. Depois, você entra de novo em todos os aparelhos.
+Navegadores lembrados
+
+Depois de confirmar com um código, você pode entrar sem outro código neste navegador por 30 dias.
+
+Chrome · Este navegador
+Válido até 29 de dez. de 2026, 00:13
+Esquecer
+Esquecer todos
+Sair de todos os aparelhos
+Voltar para o app
+Fale conosco
+Não compartilhe senhas, chaves ou códigos. Nossa equipe nunca pede o código do seu app autenticador.

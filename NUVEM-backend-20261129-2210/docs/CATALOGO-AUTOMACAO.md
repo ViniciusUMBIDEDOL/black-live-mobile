@@ -1,0 +1,107 @@
+# Catálogo de automação
+
+- [TikTok] Simula comportamento humano, navega em vídeos com curtidas aleatórias e segue
+- [WhatsApp] Registro automático do WhatsApp Business (EUA)
+- [WhatsApp] Registro Automático no WhatsApp (US)
+- [YouTube] Aquecimento Automático de Conta YouTube
+- [WorldTalk] WorldTalk saudação aleatória
+- [TikTok] Publicar vídeos em massa para aumentar a eficiência operacional
+- [TikTok] Entrada em massa nas lives do TikTok
+- [WhatsApp] Aquecimento de Conta WhatsApp Business
+- [WhatsApp] Aquecimento de Conta WhatsApp (Temporizado)
+- [WhatsApp] WhatsApp Adicionar Contato (Business)
+- [WhatsApp] WhatsApp Business Mensagem para Amigos
+- [TikTok] TikTok: excluir todos os vídeos
+- [TikTok] Publicação de vídeo no TikTok 47.8.3
+- [TikTok] Comentário aleatório no TikTok 47.8.3
+- [TikTok] Curtidas aleatórias no TikTok 47.8.3
+- [TikTok] Aquecimento automático de conta TikTok 47.8.3
+- [TikTok] Registo no TikTok com número de telefone (receção de SMS personalizada)
+- [Google] Preenche credenciais automaticamente, aumentando a eficiência operacional
+- [Instagram] Publicação em massa de vídeos Reels para aumentar a eficiência operacional
+- [Facebook] Aquecimento Automático de Conta Facebook
+- [WhatsApp] Vinculação por código QR do WhatsApp à plataforma SW
+- [YouTube] Publicação de YouTube Shorts
+- [TikTok] Alterar a palavra-passe da conta TikTok com sessão iniciada
+- [Instagram] Seguir no Instagram
+- [Instagram] Deixar de seguir em massa no Instagram
+- [TikTok] Limpar Posts de Poucas Visualizações no TikTok
+- [Threads] Aquecimento de conta Threads
+- [Pinterest] Aquecimento automático do Pinterest
+- [Facebook] Reels no Facebook
+- [LINE] Aquecimento de conta LINE - Tailândia
+- [Instagram] Aquecimento automático de conta Instagram
+- [Facebook] Entrar com conta e senha
+- [LINE] Login e vinculação LINE à plataforma SW
+- [TikTok] Publicação em lote de álbuns de fotos para aumentar a eficiência operacional
+- [TikTok] Importação e vinculação por código QR com um clique no cloud phone TikTok
+- [Facebook] Aquecimento Direcionado de Conta Facebook - Reels
+- [Spotify] Preenchimento automático das informações de login
+- [X] Login na conta X (Twitter)
+- [Instagram] Login Automático do Instagram
+- [TikTok] Login automático no TikTok
+- [SHEIN] Login Automático no SHEIN
+- [Telegram] Aquecimento de Conta Telegram
+- [X] Aquecimento de Conta X (Twitter) Direcionado por Interesse
+- [X] Publicar no X (Twitter)
+- [X] Edite seu perfil: foto, nome, bio, localização e site
+- [Instagram] Registro automático de contas do Instagram com recebimento de código por e-mail
+- [TikTok] Seguir Criadores Específicos no TikTok
+- [LINE] Registra automaticamente contas LINE, aumentando a eficiência do registro
+- [Facebook] Cadastre-se com um número que recebe SMS; preenche o perfil e confirma o código
+- [WhatsApp] Adiciona amigos automaticamente, aumentando a eficiência
+- [TikTok] Enviar Mensagem Privada no TikTok
+- [Spotify] Reprodução automática do Spotify
+- [TikTok] Resposta a comentários em posts de outros usuários do TikTok
+- [TikTok] Criar conta no TikTok com e-mail
+- [TikTok] Editar Perfil do TikTok
+- [TikTok] Comenta aleatoriamente com conteúdo específico enquanto navega pelos vídeos
+- [TikTok] Seguimentos Aleatórios TikTok
+- [TikTok] Trocar conta do TikTok
+- [TikTok] Cancelamento em massa de seguidores do TikTok
+- [TikTok] Seguir de Volta no TikTok
+- [YouTube] Publicação de Vídeo YouTube
+- [Threads] Publicar Vídeo no Threads
+- [Threads] Publicar Álbum no Threads
+- [TikTok] Curtidas Aleatórias TikTok
+- [TikTok] Resposta a comentários de publicações do TikTok
+- [LINE] Aquecimento de conta LINE - Taiwan
+- [TikTok] Visualização por link do TikTok
+- [Google] Abrir app na Google Play
+- [Reddit] Simula comportamento humano, navega por vídeos, curte aleatoriamente e segue contas
+- [Facebook] Publique vídeos e imagens para aumentar a eficiência operacional
+- [Facebook] Mensagens privadas no Facebook
+- [Google] Baixar app na Google Play
+- [X] Registrar conta no Twitter via Chrome
+- [X] Deixar de seguir todos os usuários da conta atual
+- [Pinterest] Editar perfil do Pinterest
+- [Instagram] Editor de Perfil Instagram
+- [Instagram] Publicação de Galeria Instagram Reels
+- [WhatsApp] Enviar mensagens a amigos do grupo no WhatsApp
+- [LINE] Aquecimento do LINE (Japão)
+- [Linkedin] Repostagem automática do LinkedIn, capaz de repostar posts especificados em lote
+- [Linkedin] Postagem automática no LinkedIn
+- [Linkedin] Comentário automático no LinkedIn, permite comentar em postagens específicas em lote
+- [Linkedin] Registro automático de conta no LinkedIn usando verificação por SMS
+- [Linkedin] Curtidas automáticas no LinkedIn
+- [X] Registro de conta X (Twitter) via Google
+- [Instagram] Cadastro do Instagram por telefone
+- [Telegram] Registro Automático no Telegram
+- [X] Registro automático no X (Twitter)
+- [X] Comenta aleatoriamente em vídeos durante a navegação
+- [Linkedin] Aquecimento automático do LinkedIn
+- [X] Reposte especificamente enquanto navega por vídeos aleatoriamente
+- [KakaoTalk] Simula comportamento humano, como navegação automática e outras ações
+- [LINE] LINE Mensagem Direta a Amigos
+- [Instagram] Comentários aleatórios no Instagram
+- [Instagram] Curtidas aleatórias no Instagram
+- [X] Curtidas aleatórias no X (Twitter)
+- [LINE] Aquecimento do LINE (Coreia e Indonésia)
+- [WhatsApp] Entrar Automaticamente em Grupos do WhatsApp
+- [Telegram] Envio em Massa de Mensagens no Telegram
+- [Telegram] Encaminhamento em Massa de Mensagens no Telegram
+- [Instagram] Mensagens diretas no Instagram
+- [LINE] Adicionar amigo no LINE - Tailândia
+- [Pinterest] Cadastro no Pinterest
+- [X] X (Twitter) enviar mensagens
+- [X] X (Twitter) buscar ID da conta e seguir
