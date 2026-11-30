@@ -3,8 +3,8 @@
 window.BLM_CONFIG = {
   LINKS: {
     // Painel (back end na Cloudflare). Quando comprar o domínio, troque só esta base.
-    login: 'https://black-live-mobile-app.rodas75-fsa.workers.dev/login',
-    purchase: 'https://black-live-mobile-app.rodas75-fsa.workers.dev/checkout', // os botões de plano somam ?plan=…&qty=1
+    login: 'painel/', // TEMPORÁRIO: painel novo sobe na conta Cloudflare própria
+    purchase: 'painel/?view=purchase',
     'play-store': '#',
     'app-store': '#',
     'delete-account': '#',
