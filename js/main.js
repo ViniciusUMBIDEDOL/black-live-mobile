@@ -4,6 +4,21 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   document.documentElement.classList.add('js');
 
+  // Tema: escuro (padrão) ou branco, lembrado no navegador
+  const root = document.documentElement;
+  const syncTheme = () => $$('[data-theme-toggle]').forEach((b) => {
+    const light = root.dataset.theme === 'light';
+    b.setAttribute('aria-label', light ? 'Mudar para versão escura' : 'Mudar para versão branca');
+    b.title = b.getAttribute('aria-label');
+  });
+  $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+    try { localStorage.setItem('blm-theme', light ? 'light' : 'dark'); } catch (e) {}
+    syncTheme();
+  }));
+  syncTheme();
+
   // Links dos botões (vêm de js/config.js)
   $$('[data-action]').forEach((a) => {
     let url = C.LINKS && C.LINKS[a.dataset.action];

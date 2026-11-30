@@ -7,6 +7,7 @@
 <meta name="description" content="Android de verdade, ligado 24 horas na nuvem. Lives com vídeo na câmera, automações prontas e o mesmo toque em vários celulares. Teste 2 dias por US$ 5,49.">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="icon" href="assets/rato-icon.jpg">
+<script>try{if(localStorage.getItem('blm-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -44,6 +45,8 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
   </defs>
 </svg>
@@ -68,6 +71,7 @@
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <div class="site__actions">
+      <button class="theme" type="button" data-theme-toggle aria-label="Mudar para versão branca"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
       <a class="btn btn--ghost" href="#" data-action="login">Entrar</a>
       <a class="btn btn--pink" href="#" data-action="purchase">Assinar</a>
     </div>
