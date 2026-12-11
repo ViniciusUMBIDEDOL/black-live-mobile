@@ -1,738 +1,1382 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#070708" id="metaTheme" />
+<link rel="icon" href="data:," />
 <title>Black Live Mobile | Celular Android na nuvem para LIVE e automação</title>
-<meta name="description" content="Celulares Android ligados 24 horas num servidor e comandados pelo seu celular. LIVE com vídeo na câmera, automações prontas e até 16 aparelhos obedecendo ao mesmo toque. Teste 2 dias por US$ 5,49.">
-<meta name="theme-color" content="#0b0b0d">
-<link rel="icon" href="assets/rato-icon.png?v=19">
-<script>try{if(localStorage.getItem('blm-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-<link rel="stylesheet" href="css/styles.css?v=19">
+<meta name="description" content="Celular Android na nuvem ligado 24 horas: LIVE com vídeo na câmera, automações prontas, fábrica de contas com um aparelho por conta e até 16 celulares comandados do seu celular. Teste 2 dias por US$ 5,49." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root, [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #070708;
+    --bg-glow: rgba(255, 46, 77, .20);
+    --bg-glow2: rgba(255, 120, 40, .08);
+    --dot: rgba(255,255,255,.055);
+    --panel: #101014;
+    --panel2: #16161d;
+    --panel3: #1d1d26;
+    --rail: #0b0b0f;
+    --input: #0b0b10;
+    --chip: #17171f;
+    --line: rgba(255,255,255,.09);
+    --line2: rgba(255,255,255,.17);
+    --text: #f6f5f3;
+    --muted: #aaa8b2;
+    --faint: #73717d;
+    --red: #ff2e4d;
+    --red-dark: #d90f31;
+    --red-soft: rgba(255,46,77,.15);
+    --green: #2ee06f;
+    --green-soft: rgba(46,224,111,.14);
+    --amber: #ffb020;
+    --amber-soft: rgba(255,176,32,.15);
+    --shadow: 0 44px 100px rgba(0,0,0,.58), 0 4px 18px rgba(0,0,0,.4);
+    --btn-ghost-bg: rgba(255,255,255,.04);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f2f2f6;
+    --bg-glow: rgba(255, 46, 77, .14);
+    --bg-glow2: rgba(255, 140, 40, .12);
+    --dot: rgba(18,18,28,.07);
+    --panel: #ffffff;
+    --panel2: #f7f7fa;
+    --panel3: #eceef3;
+    --rail: #fafafc;
+    --input: #f3f3f8;
+    --chip: #f0f0f5;
+    --line: rgba(16,16,28,.10);
+    --line2: rgba(16,16,28,.18);
+    --text: #121218;
+    --muted: #585864;
+    --faint: #8b8b97;
+    --red: #f01e3f;
+    --red-dark: #c90d2e;
+    --red-soft: rgba(240,30,63,.10);
+    --green: #0da653;
+    --green-soft: rgba(13,166,83,.12);
+    --amber: #d98a00;
+    --amber-soft: rgba(255,176,32,.18);
+    --shadow: 0 44px 90px rgba(24,24,52,.16), 0 4px 18px rgba(24,24,52,.08);
+    --btn-ghost-bg: rgba(255,255,255,.65);
+  }
+  body {
+    margin: 0;
+    font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 520px at 82% -120px, var(--bg-glow), transparent 62%),
+      radial-gradient(760px 480px at -10% 22%, var(--bg-glow2), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    transition: background-color .35s ease, color .35s ease;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 0 22px; }
+  button { font: inherit; cursor: pointer; min-height: 40px; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  svg.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; gap: 16px; padding: 20px 0 6px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-stretch: 118%; letter-spacing: .01em; font-size: 19px; text-decoration: none; color: var(--text); min-height: 40px; }
+  .brand .live-tag { background: var(--red); color: #fff; padding: 2px 8px 3px; border-radius: 5px; transform: skewX(-8deg); display: inline-block; box-shadow: 0 6px 18px rgba(255,46,77,.4); }
+  .brand .live-tag span { display: inline-block; transform: skewX(8deg); }
+  .topbar .spacer { flex: 1; }
+  .segmented { display: flex; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+  .segmented button { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13.5px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; transition: background .25s, color .25s; }
+  .segmented button svg { width: 16px; height: 16px; }
+  .segmented button[aria-pressed="true"] { background: var(--red); color: #fff; box-shadow: 0 6px 16px rgba(255,46,77,.35); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; font-weight: 800; font-size: 15px; padding: 0 24px; min-height: 48px; text-decoration: none; border: 1px solid transparent; transition: transform .18s ease, background .25s, border-color .25s; }
+  .btn:active { transform: scale(.98); }
+  .btn-red { background: linear-gradient(180deg, #ff3d5c, var(--red-dark)); color: #fff; box-shadow: 0 14px 30px rgba(255,46,77,.34); }
+  .btn-ghost { background: var(--btn-ghost-bg); color: var(--text); border-color: var(--line2); }
+  .btn-sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 44px 0 40px; max-width: 920px; margin: 0 auto; }
+  .hero-chip { display: inline-flex; align-items: center; gap: 8px; background: var(--red-soft); color: var(--red); border: 1px solid var(--red-soft); font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 999px; letter-spacing: .02em; }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); position: relative; flex: none; }
+  .pulse-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--red); opacity: .55; animation: ping 1.6s ease-out infinite; }
+  @keyframes ping { 0% { transform: scale(.45); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
+  h1 { font-size: clamp(2.35rem, 5.6vw, 4.15rem); line-height: .99; font-weight: 880; font-stretch: 114%; letter-spacing: -.018em; margin: 22px 0 18px; text-wrap: balance; }
+  h1 .hl { color: var(--red); font-style: italic; }
+  .hero p { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.16rem); line-height: 1.55; margin: 0 auto 28px; max-width: 680px; text-wrap: balance; }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-proof { margin-top: 22px; color: var(--faint); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; display: flex; gap: 10px 18px; justify-content: center; flex-wrap: wrap; }
+  .hero-proof i { color: var(--red); font-style: normal; }
+
+  /* ---------- dashboard panel ---------- */
+  .panel-wrap { position: relative; }
+  .panel {
+    display: grid; grid-template-columns: 92px minmax(0,1fr) 278px;
+    background: var(--panel); border: 1px solid var(--line2); border-radius: 28px;
+    box-shadow: var(--shadow); overflow: hidden;
+    transition: background-color .35s ease, border-color .35s ease;
+  }
+  /* rail */
+  .rail { background: var(--rail); border-right: 1px solid var(--line); padding: 18px 10px; display: flex; flex-direction: column; gap: 4px; transition: background-color .35s ease; }
+  .rail a { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 11px 2px; border-radius: 14px; color: var(--muted); text-decoration: none; font-size: 10.5px; font-weight: 700; text-align: center; position: relative; min-height: 56px; justify-content: center; }
+  .rail a:hover { color: var(--text); background: var(--panel2); }
+  .rail a.active { background: var(--red-soft); color: var(--red); }
+  .rail a.active::before { content: ""; position: absolute; left: -10px; top: 22%; bottom: 22%; width: 3.5px; border-radius: 4px; background: var(--red); }
+  .rail .rail-foot { margin-top: auto; }
+  /* main */
+  .main { padding: 20px 20px 22px; min-width: 0; }
+  .command { display: flex; gap: 10px; }
+  .search { flex: 1; display: flex; align-items: center; gap: 10px; background: var(--input); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; color: var(--faint); min-height: 48px; transition: background-color .35s ease; }
+  .search svg { width: 18px; height: 18px; }
+  .search input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; font-size: 14.5px; min-height: 44px; }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { outline: none; }
+  .search:focus-within { border-color: var(--red); }
+  .cmd-btn { border-radius: 14px; border: 1px solid var(--line2); background: var(--panel2); color: var(--text); font-weight: 800; font-size: 14px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+  .cmd-btn svg { width: 17px; height: 17px; }
+  .cmd-btn.primary { background: linear-gradient(180deg, #ff3d5c, var(--red-dark)); border-color: transparent; color: #fff; box-shadow: 0 10px 22px rgba(255,46,77,.3); }
+  .cmd-btn[aria-pressed="true"] { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 14px; }
+  .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; transition: background-color .35s ease; }
+  .stat .num { font-size: 26px; font-weight: 880; font-stretch: 112%; line-height: 1; display: flex; align-items: center; gap: 8px; }
+  .stat .lbl { color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 6px; line-height: 1.3; }
+  .stat .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .dot-green { background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+  .dot-red { background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+  .dot-amber { background: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); }
+  .dot-gray { background: var(--faint); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .actions .spacer { flex: 1; }
+
+  /* live cards */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: transform .25s ease, border-color .25s, background-color .35s ease, box-shadow .25s; }
+  @media (hover:hover) { .card:hover { transform: translateY(-4px); border-color: var(--line2); } }
+  .card.selected { border-color: var(--red); box-shadow: 0 0 0 2px var(--red), 0 18px 36px rgba(255,46,77,.22); }
+  .card-head { display: flex; align-items: center; gap: 8px; padding: 12px 13px 11px; }
+  .plat-dot { width: 11px; height: 11px; border-radius: 3.5px; background: var(--red); flex: none; }
+  .card-head .name { font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+  .cc { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; background: var(--panel3); color: var(--muted); border: 1px solid var(--line); padding: 3px 7px; border-radius: 6px; flex: none; }
+  .check-btn { display: none; width: 36px; height: 36px; min-height: 36px; border-radius: 50%; border: 2px solid var(--line2); background: transparent; color: transparent; align-items: center; justify-content: center; flex: none; padding: 0; }
+  .check-btn svg { width: 15px; height: 15px; stroke-width: 3; }
+  body.selecting .check-btn { display: inline-flex; }
+  .card.selected .check-btn { background: var(--red); border-color: var(--red); color: #fff; }
+  .live-media { position: relative; aspect-ratio: 3 / 3.55; overflow: hidden; background: #1a1a20; }
+  .live-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; display: block; }
+  .live-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,10,.62) 0%, transparent 34%), linear-gradient(to bottom, rgba(5,5,10,.28) 0%, transparent 22%); pointer-events: none; }
+  .ao-vivo { position: absolute; z-index: 3; top: 11px; left: 11px; display: inline-flex; align-items: center; gap: 6px; background: var(--red); color: #fff; font-weight: 900; font-size: 11px; letter-spacing: .06em; padding: 5px 10px; border-radius: 999px; box-shadow: 0 8px 18px rgba(255,46,77,.45); }
+  .ao-vivo i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1.15s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .lang-pill { position: absolute; z-index: 3; top: 11px; right: 11px; background: rgba(255,255,255,.94); color: #14141a; font-weight: 800; font-size: 12px; padding: 6px 13px; border-radius: 999px; }
+  .viewers { position: absolute; z-index: 3; top: 48px; left: 11px; display: inline-flex; align-items: center; gap: 6px; background: rgba(8,8,14,.55); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+  .viewers svg { width: 15px; height: 15px; }
+  .comments { position: absolute; z-index: 3; left: 11px; bottom: 52px; display: flex; flex-direction: column; gap: 6px; max-width: 78%; }
+  .comment { background: rgba(8,8,14,.5); backdrop-filter: blur(6px); color: #fff; font-size: 12px; font-weight: 650; padding: 6px 11px; border-radius: 4px 14px 14px 14px; width: fit-content; animation: floaty 3.6s ease-in-out infinite; }
+  .comment b { color: #ffb3c0; font-weight: 800; }
+  .comment:nth-child(2) { animation-delay: 1.2s; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .caption { position: absolute; z-index: 3; left: 12px; right: 54px; bottom: 13px; color: #fff; font-weight: 900; font-stretch: 110%; font-size: 19px; line-height: 1.08; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+  .hearts { position: absolute; z-index: 3; right: 13px; bottom: 16px; width: 26px; height: 130px; pointer-events: none; }
+  .hearts svg { position: absolute; bottom: 0; right: 0; width: 22px; height: 22px; fill: #ff4d6d; stroke: none; opacity: 0; animation: rise 3.4s ease-in infinite; filter: drop-shadow(0 4px 8px rgba(255,46,77,.5)); }
+  .hearts svg:nth-child(2) { right: 12px; width: 16px; height: 16px; animation-delay: 1.1s; fill: #ff8fa5; }
+  .hearts svg:nth-child(3) { right: 3px; width: 13px; height: 13px; animation-delay: 2.2s; fill: #ffc2cd; }
+  @keyframes rise { 0% { transform: translateY(0) scale(.7); opacity: 0; } 18% { opacity: 1; } 100% { transform: translateY(-118px) translateX(-8px) scale(1.08) rotate(-10deg); opacity: 0; } }
+  .product { display: flex; align-items: center; gap: 11px; padding: 12px 13px; }
+  .thumb { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; flex: none; }
+  .thumb svg { width: 21px; height: 21px; }
+  .thumb.coral { background: linear-gradient(135deg, #ff7a59, #e0112f); }
+  .thumb.blue { background: linear-gradient(135deg, #19b8c9, #1450c8); }
+  .thumb.amber { background: linear-gradient(135deg, #ffb020, #e05a00); }
+  .product .p-name { font-weight: 800; font-size: 13.5px; line-height: 1.2; }
+  .product .p-sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .bag-btn { margin-left: auto; width: 42px; height: 42px; min-height: 42px; border-radius: 13px; border: 0; background: var(--red-soft); color: var(--red); display: inline-flex; align-items: center; justify-content: center; flex: none; transition: background .2s, color .2s, transform .15s; }
+  .bag-btn svg { width: 19px; height: 19px; }
+  .bag-btn:active { transform: scale(.92); }
+  .bag-btn.added { background: var(--red); color: #fff; }
+  .card-foot { display: flex; align-items: center; gap: 8px; padding: 0 13px 13px; color: var(--faint); font-size: 12px; }
+  .card-foot .code { font-family: "JetBrains Mono", monospace; font-weight: 500; }
+  .card-foot .status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 800; }
+  .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .eq i { width: 3px; border-radius: 2px; background: var(--green); animation: eq 1s ease-in-out infinite; }
+  .eq i:nth-child(1) { height: 60%; } .eq i:nth-child(2) { height: 100%; animation-delay: .18s; } .eq i:nth-child(3) { height: 45%; animation-delay: .36s; }
+  @keyframes eq { 0%,100% { transform: scaleY(.55); } 50% { transform: scaleY(1); } }
+  .group-tag { display: none; font-size: 11px; font-weight: 800; color: var(--red); background: var(--red-soft); padding: 3px 9px; border-radius: 999px; }
+  body.show-groups .group-tag { display: inline-block; }
+  .empty-state { display: none; text-align: center; color: var(--muted); padding: 34px 16px; border: 1.5px dashed var(--line2); border-radius: 20px; font-weight: 650; }
+  .empty-state.show { display: block; }
+
+  /* side feed + phone */
+  .side { border-left: 1px solid var(--line); background: var(--panel2); padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 16px; transition: background-color .35s ease; }
+  .side-head { display: flex; align-items: baseline; gap: 10px; }
+  .side-head h2 { font-size: 16px; font-weight: 880; font-stretch: 112%; margin: 0; }
+  .side-head .clock { margin-left: auto; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 14px; color: var(--red); font-variant-numeric: tabular-nums; }
+  .feed { display: flex; flex-direction: column; gap: 9px; }
+  .feed-item { display: flex; gap: 11px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 13px; align-items: flex-start; transition: background-color .35s ease; }
+  .feed-item .f-ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .feed-item .f-ic svg { width: 18px; height: 18px; }
+  .f-amber { background: var(--amber-soft); color: var(--amber); }
+  .f-red { background: var(--red-soft); color: var(--red); }
+  .f-green { background: var(--green-soft); color: var(--green); }
+  .feed-item .f-title { font-weight: 800; font-size: 13.5px; line-height: 1.3; }
+  .feed-item .f-sub { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+  .phone { margin-top: auto; align-self: center; width: min(216px, 100%); background: #0a0a0e; border-radius: 36px; padding: 10px; box-shadow: 0 26px 50px rgba(0,0,0,.38); transform: rotate(2.2deg); }
+  .phone-screen { background: var(--panel); border-radius: 28px; padding: 16px 14px 12px; overflow: hidden; transition: background-color .35s ease; }
+  .phone-notch { width: 64px; height: 5px; border-radius: 4px; background: var(--panel3); margin: 0 auto 13px; }
+  .phone-brand { display: flex; align-items: center; gap: 6px; font-weight: 900; font-stretch: 116%; font-size: 13px; margin-bottom: 12px; }
+  .phone-brand .live-tag { background: var(--red); color: #fff; padding: 1px 6px 2px; border-radius: 4px; transform: skewX(-8deg); display: inline-block; }
+  .phone-brand .live-tag span { display: inline-block; transform: skewX(8deg); }
+  .phone-brand .conta { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 700; }
+  .phone-search { display: flex; gap: 7px; margin-bottom: 10px; }
+  .phone-search .ps-input { flex: 1; background: var(--input); border: 1px solid var(--line); color: var(--faint); font-size: 11.5px; font-weight: 650; border-radius: 10px; padding: 8px 10px; }
+  .phone-search .ps-btn { background: var(--red); color: #fff; font-size: 10.5px; font-weight: 800; border-radius: 10px; padding: 8px 9px; display: flex; align-items: center; }
+  .phone-tabs { display: flex; gap: 14px; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+  .phone-tabs b { color: var(--text); border-bottom: 2.5px solid var(--red); padding-bottom: 3px; }
+  .phone-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .phone-tile { border-radius: 16px; padding: 11px; min-height: 104px; display: flex; flex-direction: column; color: #fff; }
+  .phone-tile.dark { background: linear-gradient(160deg, #26262f, #101016); }
+  .phone-tile.red { background: linear-gradient(160deg, #ff4d6d, #c90d2e); }
+  .phone-tile .t-lbl { font-size: 11px; font-weight: 800; opacity: .92; }
+  .phone-tile .t-clock { font-size: 21px; font-weight: 880; font-stretch: 112%; margin-top: auto; font-variant-numeric: tabular-nums; }
+  .phone-tile .t-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.35); margin-top: 7px; overflow: hidden; }
+  .phone-tile .t-bar i { display: block; height: 100%; width: 68%; background: #fff; border-radius: 3px; animation: load 3.2s ease-in-out infinite alternate; }
+  .phone-tile.red .t-bar i { animation-delay: 1s; width: 44%; }
+  @keyframes load { from { transform: translateX(-32%);} to { transform: translateX(18%);} }
+  .phone-nav { display: flex; justify-content: space-between; gap: 6px; margin-top: 14px; color: var(--faint); font-size: 9px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  .phone-nav b { color: var(--red); }
+
+  /* toast */
+  .toast { position: absolute; z-index: 6; left: 18px; bottom: 18px; display: flex; gap: 12px; align-items: center; background: #17171f; color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 13px 17px 13px 13px; box-shadow: 0 24px 50px rgba(0,0,0,.45); max-width: min(360px, calc(100% - 36px)); opacity: 0; transform: translateY(16px) scale(.97); pointer-events: none; transition: opacity .4s ease, transform .4s cubic-bezier(.2,.9,.25,1.2); }
+  .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+  .toast .t-ic { width: 42px; height: 42px; border-radius: 13px; background: rgba(255,176,32,.18); color: #ffb020; display: flex; align-items: center; justify-content: center; flex: none; }
+  .toast .t-title { font-weight: 800; font-size: 14px; line-height: 1.3; }
+  .toast .t-sub { color: #b9b7c2; font-size: 12.5px; margin-top: 1px; }
+
+  /* ticker */
+  .ticker { margin: 34px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 15px 0; mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent); }
+  .ticker-track { display: flex; gap: 0; width: max-content; animation: marquee 30s linear infinite; }
+  .ticker span { font-weight: 880; font-stretch: 116%; letter-spacing: .1em; font-size: 14px; text-transform: uppercase; white-space: nowrap; padding-right: 14px; }
+  .ticker i { color: var(--red); font-style: normal; padding-right: 14px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* features / steps */
+  .features { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+  .feature { padding: 30px 24px 30px 0; }
+  .feature + .feature { border-left: 1px solid var(--line); padding-left: 24px; }
+  .feature .f-ic2 { width: 46px; height: 46px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+  .feature h3 { margin: 0 0 7px; font-size: 17px; font-weight: 850; font-stretch: 110%; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 8px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px; transition: background-color .35s ease; }
+  .step .n { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--red); font-size: 14px; letter-spacing: .12em; }
+  .step h3 { margin: 12px 0 7px; font-size: 19px; font-weight: 860; font-stretch: 112%; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+  /* final CTA */
+  .cta { margin: 44px 0 0; background: radial-gradient(640px 300px at 85% -40px, rgba(255,46,77,.4), transparent 62%), #101016; color: #fff; border-radius: 30px; padding: clamp(34px, 5vw, 58px); display: flex; align-items: center; gap: 34px; flex-wrap: wrap; overflow: hidden; position: relative; }
+  .cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 880; font-stretch: 114%; line-height: 1.04; letter-spacing: -.015em; margin: 0 0 12px; max-width: 560px; text-wrap: balance; }
+  .cta h2 .hl { color: #ff4d6d; font-style: italic; }
+  .cta p { color: #b9b7c2; margin: 0; font-size: 15.5px; line-height: 1.55; max-width: 520px; }
+  .cta .cta-actions { margin-left: auto; display: flex; flex-direction: column; gap: 11px; min-width: min(280px, 100%); }
+  .cta .btn-light { background: #fff; color: #121218; }
+  .cta .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.32); }
+  .cta .btn svg { width: 18px; height: 18px; }
+  footer { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 30px 0 38px; color: var(--faint); font-size: 13px; font-weight: 650; }
+  footer .spacer { flex: 1; }
+
+
+  /* ---------- v2: nav, hero, sections ---------- */
+  .topbar { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); padding: 12px 0; margin: 0 -22px; padding-left: 22px; padding-right: 22px; border-bottom: 1px solid var(--line); }
+  .brand img { width: 38px; height: 38px; border-radius: 11px; object-fit: cover; object-position: 72% 22%; flex: none; }
+  .mainnav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .mainnav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 11px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center; }
+  .mainnav a:hover { color: var(--text); background: var(--panel2); }
+  .segmented button { padding: 0 11px; }
+  .segmented .seg-label { display: none; }
+  .hero { text-align: left; max-width: none; margin: 0; padding: 54px 0 46px; display: grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap: 44px; align-items: center; }
+  .hero p { margin-left: 0; margin-right: 0; }
+  .hero-ctas { justify-content: flex-start; }
+  .hero-proof { justify-content: flex-start; text-transform: none; letter-spacing: 0; font-size: 13.5px; color: var(--muted); }
+  .hero-proof span::before { content: "✓ "; color: var(--red); font-weight: 900; }
+  h1 .mark { background: linear-gradient(transparent 58%, var(--red) 58%, var(--red) 94%, transparent 94%); padding: 0 .06em; }
+  .mascot { position: relative; justify-self: center; width: min(400px, 100%); }
+  .mascot img { width: 100%; aspect-ratio: 1/1.02; object-fit: cover; border-radius: 30px; display: block; box-shadow: var(--shadow); border: 1px solid var(--line2); transform: rotate(1.6deg); }
+  .mascot .float-card { position: absolute; left: -26px; bottom: 34px; background: #17171f; color: #fff; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 12px 16px; box-shadow: 0 22px 44px rgba(0,0,0,.45); animation: floaty 3.8s ease-in-out infinite; }
+  .float-card b { display: block; font-size: 15px; }
+  .mascot .price-tag { position: absolute; right: -14px; top: 26px; background: var(--red); color: #fff; font-weight: 900; border-radius: 999px; padding: 9px 16px; transform: rotate(3deg); box-shadow: 0 14px 30px rgba(255,46,77,.4); font-size: 14px; }
+  section.block { padding: 64px 0 6px; scroll-margin-top: 84px; }
+  .sec-head { max-width: 760px; margin-bottom: 30px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .kicker { color: var(--red); font-weight: 900; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; }
+  .sec-head h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 880; font-stretch: 113%; line-height: 1.04; letter-spacing: -.015em; margin: 12px 0 12px; text-wrap: balance; }
+  .sec-head p { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
+  .apps { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+  .apps span { border: 1px solid var(--line2); background: var(--panel); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 14.5px; }
+  .apps-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .bcard { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 26px; transition: background-color .35s ease, border-color .25s; }
+  .bcard.wide { grid-column: span 2; }
+  .bcard .big { font-size: 46px; font-weight: 900; font-stretch: 114%; line-height: 1; }
+  .bcard .big small { font-size: 16px; color: var(--muted); font-weight: 750; }
+  .bcard h3 { margin: 14px 0 8px; font-size: 19px; font-weight: 860; font-stretch: 111%; line-height: 1.25; }
+  .bcard p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.58; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .chips span { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; border: 1px solid var(--line2); color: var(--muted); border-radius: 999px; padding: 5px 10px; }
+  .chips span.txt { font-family: inherit; font-size: 12.5px; font-weight: 750; color: var(--text); background: var(--panel2); padding: 7px 12px; }
+  /* controle de grupo: celular principal + espelhos com imagem */
+  .group-live { display: grid; grid-template-columns: minmax(230px,.82fr) minmax(0,1.38fr); gap: 28px; align-items: center; }
+  .mirror { display: grid; grid-template-columns: 154px minmax(0,1fr); gap: 14px; align-items: center; padding-top: 10px; }
+  .mirror-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; }
+  .phone-live { position: relative; margin: 0; background: #0a0a0e; border: 1px solid var(--line2); border-radius: 24px; padding: 5px; box-shadow: 0 18px 36px rgba(0,0,0,.38); }
+  .phone-live .screen { position: relative; border-radius: 19px; overflow: hidden; aspect-ratio: 9 / 14.8; background: #1a0509; }
+  .phone-live .screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+  .phone-live .screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,10,.5) 0%, transparent 30%), linear-gradient(to bottom, rgba(5,5,10,.3) 0%, transparent 20%); pointer-events: none; }
+  .phone-live.main { border-color: var(--amber); box-shadow: 0 0 0 1.5px var(--amber), 0 22px 44px rgba(0,0,0,.45); }
+  .phone-live.main .screen { aspect-ratio: 9 / 16.6; }
+  .principal-tag { position: absolute; z-index: 4; top: -11px; left: 50%; transform: translateX(-50%); background: var(--amber); color: #231600; font-weight: 900; font-size: 11.5px; padding: 4px 13px; border-radius: 999px; box-shadow: 0 8px 18px rgba(255,176,32,.4); white-space: nowrap; }
+  .phone-live .ao-vivo { top: 7px; left: 7px; font-size: 7.5px; letter-spacing: .02em; padding: 3px 6px; gap: 3.5px; }
+  .phone-live .ao-vivo i { width: 5px; height: 5px; }
+  .phone-live.main .ao-vivo { top: 9px; left: 9px; font-size: 10px; padding: 4.5px 9px; }
+  .cc-chip { position: absolute; z-index: 3; bottom: 7px; left: 7px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; font-weight: 700; background: rgba(255,255,255,.94); color: #14141a; padding: 2.5px 5.5px; border-radius: 5px; }
+  .check-badge { position: absolute; z-index: 4; right: -6px; bottom: -6px; width: 21px; height: 21px; border-radius: 50%; background: var(--green); border: 2.5px solid var(--panel); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .check-badge svg { width: 11px; height: 11px; stroke-width: 3.4; }
+  .product-bar { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 8px; background: rgba(10,10,16,.74); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.14); border-radius: 13px; padding: 8px 9px; color: #fff; }
+  .product-bar .p-name { font-weight: 800; font-size: 11px; line-height: 1.2; }
+  .product-bar .p-sub { color: #ffb3c0; font-size: 10px; font-weight: 750; margin-top: 1px; }
+  .product-bar .bag { margin-left: auto; width: 27px; height: 27px; border-radius: 9px; background: var(--red); display: flex; align-items: center; justify-content: center; flex: none; }
+  .product-bar .bag svg { width: 15px; height: 15px; }
+  .phone-live .hearts { right: 9px; bottom: 62px; height: 92px; width: 20px; }
+  .phone-live .hearts svg { width: 16px; height: 16px; }
+  .phone-live .hearts svg:nth-child(2) { width: 12px; height: 12px; }
+  .phone-live .hearts svg:nth-child(3) { width: 10px; height: 10px; }
+  .touch-ripple { position: absolute; z-index: 3; left: 50%; top: 67%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.9); box-shadow: 0 0 0 6px rgba(255,46,77,.28); animation: ripple 2.2s ease-out infinite; pointer-events: none; }
+  @keyframes ripple { 0% { transform: scale(.55); opacity: 1; } 70% { transform: scale(1.5); opacity: 0; } 100% { transform: scale(1.5); opacity: 0; } }
+  /* versão compacta (abas farm / afiliados) */
+  .mirror.compact { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; padding-top: 4px; }
+  .mirror.compact .phone-live { border-radius: 18px; padding: 4px; }
+  .mirror.compact .screen { border-radius: 14px; aspect-ratio: 9 / 14.2; }
+  .mirror.compact .ao-vivo { font-size: 7.5px; padding: 3px 6px; top: 6px; left: 6px; }
+  .mirror.compact .conta-tag { font-size: 9px; padding: 3px 6.5px; }
+  .conta-tag { position: absolute; z-index: 3; left: 6px; bottom: 6px; background: rgba(10,10,16,.74); backdrop-filter: blur(5px); color: #fff; font-size: 10px; font-weight: 800; padding: 3.5px 8px; border-radius: 999px; white-space: nowrap; }
+  .conta-tag.amber { background: var(--amber); color: #231600; }
+  @media (max-width: 1080px) { .mirror { grid-template-columns: 176px minmax(0,1fr); } }
+  @media (max-width: 760px) {
+    .group-live { grid-template-columns: minmax(0,1fr); gap: 22px; }
+    .mirror { grid-template-columns: 138px minmax(0,1fr); gap: 12px; }
+    .mirror-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .phone-live.main .screen { aspect-ratio: 9 / 17.6; }
+    .product-bar { padding: 7px 8px; }
+    .product-bar .p-sub { display: none; }
+    .product-bar .p-name { font-size: 10.5px; }
+    .product-bar .bag { width: 24px; height: 24px; border-radius: 8px; }
+  }
+  @media (max-width: 400px) { .mirror { grid-template-columns: 118px minmax(0,1fr); } }
+  .avatars { display: flex; margin-top: 16px; }
+  .avatars i { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 900; font-size: 12px; color: #fff; border: 2.5px solid var(--panel); margin-left: -9px; }
+  .avatars i:first-child { margin-left: 0; }
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step .n { background: var(--red-soft); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  /* tabs para quem é */
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tabs button { border: 1px solid var(--line2); background: var(--panel); color: var(--muted); font-weight: 800; font-size: 14px; padding: 0 18px; border-radius: 999px; min-height: 44px; }
+  .tabs button[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 10px 22px rgba(255,46,77,.3); }
+  .tab-panel[hidden] { display: none; }
+  .tab-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px,4vw,44px); display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.85fr); gap: 38px; }
+  .tab-panel .quote { font-style: italic; color: var(--muted); font-weight: 700; margin-bottom: 14px; }
+  .tab-panel h3 { font-size: clamp(1.5rem,2.8vw,2.15rem); font-weight: 880; font-stretch: 112%; line-height: 1.12; margin: 0 0 14px; text-wrap: balance; }
+  .tab-panel p { color: var(--muted); line-height: 1.6; margin: 0 0 18px; }
+  .checklist { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 11px; }
+  .checklist li { padding-left: 32px; position: relative; font-weight: 700; font-size: 15px; line-height: 1.45; }
+  .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .checklist.x li::before { content: "✕"; background: var(--panel3); color: var(--faint); }
+  .protect { background: var(--panel2); border: 1px solid var(--line); border-radius: 22px; padding: 20px; align-self: start; }
+  .protect-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .protect-head b { font-size: 16px; }
+  .protect-head .saved { margin-left: auto; color: var(--green); font-weight: 800; font-size: 12.5px; opacity: 0; transition: opacity .3s; }
+  .protect-head .saved.show { opacity: 1; }
+  .protect .sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .toggle-row { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 13px 15px; margin-top: 9px; width: 100%; text-align: left; color: var(--text); }
+  .toggle-row b { display: block; font-size: 14px; }
+  .toggle-row span { color: var(--muted); font-size: 12.5px; }
+  .switch { margin-left: auto; width: 46px; height: 27px; border-radius: 999px; background: var(--panel3); position: relative; flex: none; transition: background .25s; }
+  .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .25s; }
+  .toggle-row[aria-checked="true"] .switch { background: var(--red); }
+  .toggle-row[aria-checked="true"] .switch::after { transform: translateX(19px); }
+  /* fábrica de contas / farm */
+  .farm { background: radial-gradient(700px 340px at 92% -80px, rgba(255,46,77,.32), transparent 62%), #101016; color: #fff; border: 1px solid rgba(255,255,255,.12); border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); }
+  .farm-media { position: relative; margin: 0; aspect-ratio: 2352 / 1008; }
+  .farm-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; display: block; }
+  .farm-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,10,.55) 0%, transparent 32%); pointer-events: none; }
+  .farm-badge { position: absolute; z-index: 3; top: 18px; left: 18px; display: inline-flex; align-items: center; gap: 8px; background: rgba(10,10,16,.72); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.18); color: #fff; font-weight: 850; font-size: 13px; padding: 9px 15px; border-radius: 999px; }
+  .farm-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(46,224,111,.22); animation: blink 1.6s ease-in-out infinite; flex: none; }
+  .farm-accounts { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .farm-accounts span { display: inline-flex; align-items: center; gap: 7px; background: rgba(10,10,16,.74); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.16); color: #fff; font-size: 12.5px; font-weight: 800; padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
+  .farm-accounts i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .farm-accounts .on { background: #2ee06f; } .farm-accounts .warm { background: #ffb020; } .farm-accounts .ready { background: #ff4d6d; }
+  .farm-body { padding: clamp(28px,4vw,46px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px 52px; align-items: start; }
+  .farm-body .kicker { color: #ff4d6d; }
+  .farm-body h2 { font-size: clamp(1.9rem,3.6vw,2.85rem); font-weight: 880; font-stretch: 113%; line-height: 1.05; letter-spacing: -.015em; margin: 12px 0 14px; text-wrap: balance; }
+  .farm-body h2 .hl { color: #ff4d6d; font-style: italic; }
+  .farm-intro > p { color: #b9b7c2; font-size: 15.5px; line-height: 1.62; margin: 0 0 24px; }
+  .farm .checklist { margin-bottom: 18px; }
+  .farm .checklist li { color: #f2f1f0; font-size: 14.5px; }
+  .farm .checklist li::before { background: rgba(255,46,77,.2); color: #ff8fa5; }
+  .farm-note { color: #8f8d99; font-size: 12.5px; line-height: 1.55; margin: 0; }
+  .farm-ctas { display: flex; gap: 11px; flex-wrap: wrap; }
+  .farm .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.32); }
+  .farm-flow { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+  .farm-flow div { padding: 22px 24px; }
+  .farm-flow div + div { border-left: 1px solid rgba(255,255,255,.1); }
+  .farm-flow .n { font-family: "JetBrains Mono", monospace; font-weight: 700; color: #ff4d6d; font-size: 13px; letter-spacing: .12em; }
+  .farm-flow b { display: block; font-size: 15.5px; margin: 8px 0 4px; }
+  .farm-flow span { color: #a9a7b4; font-size: 13.5px; line-height: 1.5; }
+  @media (max-width: 960px) {
+    .farm-media { aspect-ratio: 16 / 10.5; }
+    .farm-body { grid-template-columns: minmax(0,1fr); }
+    .farm-flow { grid-template-columns: 1fr 1fr; }
+    .farm-flow div:nth-child(3) { border-left: 0; }
+    .farm-flow div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
+  }
+  @media (max-width: 520px) {
+    .farm-media { aspect-ratio: 16 / 11; }
+    .farm-media img { object-position: 50% 38%; }
+    .farm-flow { grid-template-columns: minmax(0,1fr); }
+    .farm-flow div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); }
+    .farm-ctas .btn { flex: 1 1 100%; }
+  }
+  /* preço */
+  .minutes { display: flex; gap: 22px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 26px 30px; flex-wrap: wrap; margin-bottom: 14px; }
+  .minutes .big { font-size: clamp(2.6rem,5vw,4rem); font-weight: 900; font-stretch: 114%; line-height: 1; }
+  .minutes p { color: var(--muted); margin: 0; max-width: 420px; line-height: 1.55; font-size: 15.5px; }
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .versus .bcard.hot { border-color: var(--red); box-shadow: 0 24px 50px rgba(255,46,77,.16); }
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: stretch; }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 26px; display: flex; flex-direction: column; position: relative; }
+  .plan.hot { border-color: var(--red); box-shadow: 0 26px 54px rgba(255,46,77,.2); }
+  .plan .badge { position: absolute; top: -13px; left: 22px; background: var(--amber); color: #231600; font-weight: 900; font-size: 12px; padding: 5px 12px; border-radius: 999px; }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; font-weight: 860; }
+  .plan .price { font-size: 38px; font-weight: 900; font-stretch: 113%; line-height: 1.05; }
+  .plan .price small { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+  .plan .off { color: var(--green); font-weight: 900; font-size: 13px; margin-top: 6px; }
+  .plan p { color: var(--muted); font-size: 14px; line-height: 1.55; flex: 1; }
+  .plan .btn { width: 100%; }
+  .calc { margin-top: 14px; background: radial-gradient(560px 260px at 88% -60px, rgba(255,46,77,.35), transparent 62%), #101016; color: #fff; border-radius: 28px; padding: clamp(26px,4vw,42px); display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,.8fr); gap: 36px; }
+  .calc h3 { font-size: clamp(1.45rem,2.6vw,2rem); font-weight: 880; font-stretch: 112%; margin: 0 0 10px; line-height: 1.15; }
+  .calc p { color: #b9b7c2; line-height: 1.6; margin: 0 0 22px; }
+  .calc label { font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .calc label output { color: #ff8fa5; font-variant-numeric: tabular-nums; }
+  .calc input[type="range"] { width: 100%; accent-color: var(--red); min-height: 40px; }
+  .calc-plans { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .calc-plans button { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-weight: 800; border-radius: 999px; padding: 0 18px; min-height: 44px; }
+  .calc-plans button[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+  .calc-result { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 24px; align-self: center; }
+  .calc-result .lbl { color: #b9b7c2; font-size: 13px; font-weight: 750; }
+  .calc-result .val { font-size: clamp(2.2rem,4vw,3.1rem); font-weight: 900; font-stretch: 113%; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .calc-result .save { color: #2ee06f; font-weight: 850; font-size: 14.5px; margin-top: 8px; line-height: 1.5; }
+  .included { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 34px; margin-top: 22px; }
+  .pay { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+  /* trocar */
+  .switch-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 38px; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: clamp(26px,4vw,44px); }
+  .compare { display: grid; gap: 10px; }
+  .compare div { display: flex; gap: 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .compare i { width: 30px; height: 30px; border-radius: 9px; background: var(--red); color: #fff; font-style: normal; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; }
+  .compare b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .compare span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+  /* faq */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
+  summary { cursor: pointer; font-weight: 820; font-size: 15.5px; padding: 16px 26px 16px 0; position: relative; list-style: none; min-height: 40px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 2px; top: 12px; color: var(--red); font-size: 22px; font-weight: 900; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); line-height: 1.62; font-size: 14.5px; margin: 0 0 18px; }
+  @media (max-width: 1080px) {
+    .mainnav { display: none; }
+    .bento, .plans { grid-template-columns: repeat(2,1fr); }
+    .steps4, .pay { grid-template-columns: repeat(2,1fr); }
+  }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: minmax(0,1fr); padding-top: 36px; gap: 34px; }
+    .mascot { width: min(340px, 92%); }
+    .mascot .float-card { left: -6px; }
+    .mascot .price-tag { right: -4px; }
+    .tab-panel, .switch-grid, .calc, .versus { grid-template-columns: minmax(0,1fr); }
+    .faq { grid-template-columns: minmax(0,1fr); }
+  }
+  @media (max-width: 560px) {
+    .bento, .plans, .steps4, .pay, .included { grid-template-columns: minmax(0,1fr); }
+    .bcard.wide { grid-column: auto; }
+    .topbar { margin: 0 -14px; padding-left: 14px; padding-right: 14px; gap: 10px; }
+    .topbar .btn { display: inline-flex !important; padding: 0 16px; }
+    .brand .brand-word { display: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1080px) {
+    .panel { grid-template-columns: 84px minmax(0,1fr); }
+    .side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+    .side .feed-wrap { flex: 1 1 320px; }
+    .phone { margin-top: 0; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+    .feature:nth-child(3) { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 14px; }
+    .hero { padding: 30px 0 30px; }
+    .panel { grid-template-columns: minmax(0,1fr); border-radius: 22px; }
+    .rail { flex-direction: row; overflow: hidden; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; justify-content: space-between; }
+    .rail a { padding: 8px 4px; min-height: 52px; flex: 1; }
+    .rail a.active::before { left: 22%; right: 22%; top: auto; bottom: -10px; width: auto; height: 3.5px; }
+    .rail .rail-foot { margin-top: 0; }
+    .rail a span { display: none; }
+    .rail a { font-size: 0; }
+    .main { padding: 16px 14px 18px; }
+    .command { flex-wrap: wrap; }
+    .search { flex: 1 1 100%; }
+    .command .cmd-btn { flex: 1; justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: minmax(0,1fr); }
+    .live-media { aspect-ratio: 4 / 3.6; }
+    .live-media img { object-position: 50% 12%; }
+    .actions .cmd-btn { flex: 1; justify-content: center; }
+    .side { flex-direction: column; align-items: stretch; padding: 18px 14px 22px; }
+    .steps { grid-template-columns: minmax(0,1fr); }
+    .cta .cta-actions { margin-left: 0; width: 100%; }
+    .toast { left: 12px; bottom: 12px; }
+    .topbar .btn { display: none; }
+  }
+  @media (max-width: 460px) {
+    .features { grid-template-columns: minmax(0,1fr); }
+    .feature { padding: 22px 0; }
+    .feature + .feature { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+    .segmented button { padding: 0 12px; font-size: 12.5px; }
+    .brand { font-size: 16.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .ticker-track { animation: none; }
+    .hearts { display: none; }
+  }
+</style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 13v2M15 13v2"/></symbol>
-    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M16 12h2M3 9h18"/></symbol>
-    <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v3l12 5V6L3 11zM15 9h2a3 3 0 0 1 0 6h-2M7 15v4"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></symbol>
-    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></symbol>
-    <symbol id="i-clap" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3 9 2.5-5 16 3.5L21 9M8 5l2 4M13 6l2 3"/></symbol>
-    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
-    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
-    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
-    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="M5 12 7.5 5h9L19 12M6 16h.01M10 16h.01"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8 2.3 2.3a4 4 0 0 0 2.4 2z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
-    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></symbol>
-    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
-    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
-  </defs>
-</svg>
+<div class="wrap">
 
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-
-<div class="promo" data-promo>
-  <p><b>Black Friday:</b> <strong>40% OFF</strong> no plano anual, só até 30/11</p>
-</div>
-
-<header class="site">
-  <div class="wrap site__in">
-    <a class="logo" href="./" aria-label="Black Live Mobile, início">
-      <img class="logo__img" src="assets/rato-icon.png?v=19" alt="" width="44" height="44" onerror="this.remove()">
-      <span class="wm" aria-hidden="true"><span>BLACK</span><span class="wm__box">LIVE</span><span>MOBILE</span></span>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Black Live Mobile">
+      <img src="img/b9b375ecc0.jpg" alt="" />
+      <span class="brand-word">BLACK <span class="live-tag"><span>LIVE</span></span> MOBILE</span>
     </a>
-    <nav class="site__nav" aria-label="Principal">
-      <a href="#painel">O painel</a>
+    <nav class="mainnav" aria-label="Seções da página">
+      <a href="#central">O painel</a>
       <a href="#para-quem">Para quem é</a>
-      <a href="#mudar">Trocar de ferramenta</a>
+      <a href="#fabrica">Fábrica de contas</a>
+      <a href="#trocar">Trocar de ferramenta</a>
       <a href="#precos">Preços</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <div class="site__actions">
-      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Versão branca" data-theme-toggle><span class="theme__knob"></span><span class="theme__i theme__moon"><svg><use href="#i-moon"/></svg></span><span class="theme__i theme__sun"><svg><use href="#i-sun"/></svg></span></button>
-      <a class="btn btn--ghost" href="#" data-action="login">Entrar</a>
-      <a class="btn btn--pink" href="#" data-action="purchase">Assinar</a>
+    <div class="spacer"></div>
+    <div class="segmented" role="group" aria-label="Tema da tela">
+      <button type="button" id="btnDark" aria-pressed="true" aria-label="Tela escura">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button type="button" id="btnLight" aria-pressed="false" aria-label="Tela clara">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
     </div>
-  </div>
-</header>
+    <a class="btn btn-red btn-sm" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Assinar</a>
+  </header>
 
-<main id="conteudo">
-
-<!-- HERO -->
-<section class="hero" aria-labelledby="titulo">
-  <div class="clouds" aria-hidden="true">
-    <img class="cloud cloud--big cloud--l" src="assets/rato-novo.png?v=19" alt="">
-    <img class="cloud cloud--big cloud--r" src="assets/rato-novo.png?v=19" alt="">
-  </div>
-  <div class="wrap hero__in">
-    <p class="pill"><span class="dot dot--live"></span>Celular Android na nuvem, ligado 24 horas</p>
-    <h1 id="titulo">Sua LIVE no ar a noite inteira, <mark>com o PC desligado.</mark></h1>
-    <p class="hero__sub">Cada celular virtual roda num servidor, faz LIVE com o vídeo que você escolher na câmera, executa automações prontas e repete os seus toques em até 16 aparelhos ao mesmo tempo. Você comanda tudo pelo seu próprio celular, de onde estiver.</p>
-    <div class="hero__cta">
-      <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Quero testar 2 dias por US$ 5,49</a>
-      <a class="btn btn--light btn--lg" href="#painel">Conhecer o painel</a>
-    </div>
-    <ul class="checks checks--row">
-      <li><svg><use href="#i-check"/></svg>Cancele quando quiser</li>
-      <li><svg><use href="#i-check"/></svg>Comande do iPhone ou do Android</li>
-      <li><svg><use href="#i-check"/></svg>Celular no painel em minutos</li>
-      <li><svg><use href="#i-check"/></svg>IP de São Paulo já incluído</li>
-    </ul>
-  </div>
-
-  <div class="wrap">
-    <div class="shot" aria-label="O painel da Black Live Mobile">
-      <aside class="shot__side">
-        <p class="shot__brand"><span class="wm wm--sm"><span>BLACK</span><span class="wm__box">LIVE</span><span>MOBILE</span></span></p>
-        <ul>
-          <li class="is-on"><svg><use href="#i-phone"/></svg>Celulares</li>
-          <li><svg><use href="#i-bot"/></svg>Automação</li>
-          <li><svg><use href="#i-video"/></svg>Vídeos</li>
-          <li><svg><use href="#i-globe"/></svg>Proxy</li>
-          <li><svg><use href="#i-grid"/></svg>Aplicativos</li>
-          <li><svg><use href="#i-users"/></svg>Equipe</li>
-          <li><svg><use href="#i-cart"/></svg>Comprar/Renovar</li>
-          <li><svg><use href="#i-wallet"/></svg>Minha carteira</li>
-          <li><svg><use href="#i-mega"/></svg>Afiliados</li>
-          <li><svg><use href="#i-help"/></svg>Ajuda</li>
-        </ul>
-      </aside>
-      <div class="shot__main">
-        <div class="shot__bar">
-          <span class="shot__search">Pesquisar por nome, código ou observação</span>
-          <span class="shot__btn">Pesquisa em lote</span>
-        </div>
-        <div class="shot__filters">
-          <span class="chip"><i class="dot dot--live"></i>Ao vivo <b>11</b></span>
-          <span class="chip"><i class="dot dot--warn"></i>Vencendo em 7 dias <b>3</b></span>
-          <span class="chip"><i class="dot"></i>Precisam de atenção <b>1</b></span>
-          <span class="shot__sp"></span>
-          <span class="chip chip--btn"><svg><use href="#i-layers"/></svg>Controle de grupo</span>
-          <span class="chip chip--pink">Operação em lote</span>
-        </div>
-        <div class="shot__phones">
-          <article class="pcard is-sel">
-            <header><span class="box on"></span>TikTok Shop · Brasil<svg><use href="#i-gear"/></svg></header>
-            <div class="screen screen--a">
-              <span class="live">AO VIVO</span><span class="cc">BR</span>
-              <span class="prod prod--a"></span>
-              <span class="bubble">Últimas unidades!</span>
-              <span class="hearts"><svg><use href="#i-heart"/></svg><svg><use href="#i-heart"/></svg></span>
-              <span class="shopbar"><i></i><b><svg><use href="#i-bag"/></svg></b></span>
-            </div>
-            <footer><span>BLM-72914</span><span class="st"><i class="dot dot--live"></i>Ao vivo</span></footer>
-          </article>
-          <article class="pcard is-sel">
-            <header><span class="box on"></span>Shopee · Filipinas<svg><use href="#i-gear"/></svg></header>
-            <div class="screen screen--b">
-              <span class="tag">Inglês</span><span class="cc">PH</span>
-              <span class="live live--low">AO VIVO</span>
-              <span class="prod prod--b"></span>
-              <span class="bubble">Limited stock, order now!</span>
-              <span class="shopbar"><i></i><b><svg><use href="#i-bag"/></svg></b></span>
-            </div>
-            <footer><span>BLM-38207</span><span class="st"><i class="dot dot--live"></i>Ao vivo</span></footer>
-          </article>
-          <article class="pcard">
-            <header><span class="box"></span>TikTok Shop · Espanha<svg><use href="#i-gear"/></svg></header>
-            <div class="screen screen--c">
-              <span class="tag">Espanhol</span><span class="cc">ES</span>
-              <span class="live live--low">AO VIVO</span>
-              <span class="prod prod--c"></span>
-              <span class="bubble">¡Solo por hoy!</span>
-              <span class="shopbar"><i></i><b><svg><use href="#i-bag"/></svg></b></span>
-            </div>
-            <footer><span>BLM-91563</span><span class="st"><i class="dot dot--live"></i>Ao vivo</span></footer>
-          </article>
-        </div>
+  <section class="hero">
+    <div>
+      <span class="hero-chip"><span class="pulse-dot"></span> Celular Android na nuvem, ligado 24 horas</span>
+      <h1>Sua LIVE no ar a noite inteira, <span class="mark">com o PC desligado.</span></h1>
+      <p>Cada celular virtual roda num servidor, faz LIVE com o vídeo que você escolher na câmera, executa automações prontas e repete os seus toques em até 16 aparelhos ao mesmo tempo. Você comanda tudo pelo seu próprio celular, de onde estiver.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-red" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Quero testar 2 dias por US$ 5,49</a>
+        <a class="btn btn-ghost" href="#central">Conhecer o painel</a>
       </div>
-      <div class="mphone" aria-hidden="true">
-        <div class="mphone__in">
-          <p class="mphone__top"><span class="wm wm--xs"><span>BLACK</span><span class="wm__box">LIVE</span></span><span class="mphone__acc">Conta</span></p>
-          <p class="mphone__search"><span>Pesquisar</span><b>Pesquisa em lote</b></p>
-          <p class="mphone__tabs"><b>Todos</b><span>Autorizados</span><span>Grupos</span></p>
-          <p class="mphone__op">Operação em lote ›</p>
-          <div class="mphone__grid">
-            <div><p>Vitrine Sul</p><span class="mini mini--a">21:37</span></div>
-            <div><p>Ofertas 24h</p><span class="mini mini--b">21:37</span></div>
+      <div class="hero-proof">
+        <span>Cancele quando quiser</span><span>Comande do iPhone ou do Android</span><span>Celular no painel em minutos</span><span>IP de São Paulo já incluído</span>
+      </div>
+    </div>
+    <div class="mascot">
+      <img src="img/b9b375ecc0.jpg" alt="Mascote da Black Live Mobile: máscara preta de rato com a marca Black Live Mobile" loading="eager" />
+      <span class="price-tag">Anual US$ 29,99/mês</span>
+      <div class="float-card"><b>11 lives no ar agora</b></div>
+    </div>
+  </section>
+
+  <!-- ================= central ================= -->
+  <div class="panel-wrap" id="central">
+    <div class="panel">
+      <nav class="rail" aria-label="Menu da central">
+        <a href="#central" class="active" aria-current="page">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <span>Celulares</span>
+        </a>
+        <a href="#recursos">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+          <span>Automação</span>
+        </a>
+        <a href="#central">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
+          <span>Vídeos</span>
+        </a>
+        <a href="#recursos">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+          <span>Aplicativos</span>
+        </a>
+        <a href="#recursos">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20c.8-3.4 3.2-5 6.2-5s5.4 1.6 6.2 5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.9M18.4 15.4c1.5.8 2.5 2.3 2.9 4.6"/></svg>
+          <span>Equipe</span>
+        </a>
+        <a href="#comecar">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 12.2a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="9.5" cy="21" r="1.1"/><circle cx="17.5" cy="21" r="1.1"/></svg>
+          <span>Comprar</span>
+        </a>
+        <a href="#comecar" class="rail-foot">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.2A2.7 2.7 0 1 1 12 12v1.6"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg>
+          <span>Ajuda</span>
+        </a>
+      </nav>
+
+      <div class="main">
+        <div class="command">
+          <label class="search">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+            <input id="searchInput" type="search" placeholder="Pesquisar por nome, código ou país…" aria-label="Pesquisar celulares" />
+          </label>
+          <button type="button" class="cmd-btn primary" id="batchBtn" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+            Pesquisa em lote
+          </button>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num"><span class="dot dot-green"></span>11</div><div class="lbl">Ao vivo agora</div></div>
+          <div class="stat"><div class="num"><span class="dot dot-red"></span>4</div><div class="lbl">Países vendendo</div></div>
+          <div class="stat"><div class="num"><span class="dot dot-amber"></span>3</div><div class="lbl">Vencendo em 7 dias</div></div>
+          <div class="stat"><div class="num"><span class="dot dot-gray"></span>1</div><div class="lbl">Precisa de atenção</div></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="cmd-btn" id="groupBtn" aria-pressed="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+            Controle de grupo
+          </button>
+          <div class="spacer"></div>
+          <button type="button" class="cmd-btn primary" id="operationBtn">Operação em lote</button>
+        </div>
+
+        <div class="cards" id="cards">
+          <!-- Brasil -->
+          <article class="card" data-search="tiktok shop brasil br portugues fone blm-72914">
+            <div class="card-head">
+              <span class="plat-dot"></span>
+              <span class="name">TikTok Shop · Brasil</span>
+              <span class="cc">BR</span>
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="Selecionar live do Brasil">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              </button>
+            </div>
+            <div class="live-media">
+              <img src="img/fc40bef86b.webp" alt="Apresentadora brasileira sorrindo e mostrando um fone de ouvido branco na live" loading="eager" />
+              <span class="ao-vivo"><i></i>AO VIVO</span>
+              <span class="lang-pill">Português</span>
+              <span class="viewers">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-viewers="1284">1.284</span>
+              </span>
+              <div class="comments">
+                <span class="comment"><b>@mari.clara</b> quero esse fone!</span>
+                <span class="comment"><b>@loja.do.ze</b> já garanti o meu</span>
+              </div>
+              <div class="caption">Últimas unidades!</div>
+              <div class="hearts" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+              </div>
+            </div>
+            <div class="product">
+              <span class="thumb coral">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="14" width="4.4" height="7" rx="2"/><rect x="16.8" y="14" width="4.4" height="7" rx="2"/></svg>
+              </span>
+              <div>
+                <div class="p-name">Fone Bluetooth Pro</div>
+                <div class="p-sub">TikTok Shop · Brasil</div>
+              </div>
+              <button type="button" class="bag-btn" aria-label="Adicionar fone à sacola">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
+              </button>
+            </div>
+            <div class="card-foot">
+              <span class="code">BLM-72914</span>
+              <span class="group-tag">Grupo A</span>
+              <span class="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Ao vivo</span>
+            </div>
+          </article>
+
+          <!-- Filipinas -->
+          <article class="card" data-search="shopee filipinas ph ingles english smartwatch relogio blm-38207">
+            <div class="card-head">
+              <span class="plat-dot"></span>
+              <span class="name">Shopee · Filipinas</span>
+              <span class="cc">PH</span>
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="Selecionar live das Filipinas">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              </button>
+            </div>
+            <div class="live-media">
+              <img src="img/afaf4c478e.webp" alt="Apresentador filipino animado mostrando um smartwatch preto na live" loading="lazy" />
+              <span class="ao-vivo"><i></i>AO VIVO</span>
+              <span class="lang-pill">Inglês</span>
+              <span class="viewers">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-viewers="2031">2.031</span>
+              </span>
+              <div class="comments">
+                <span class="comment"><b>@juan.delacruz</b> mine please!</span>
+                <span class="comment"><b>@shop.with.ana</b> just ordered</span>
+              </div>
+              <div class="caption">Limited stock, order now!</div>
+              <div class="hearts" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+              </div>
+            </div>
+            <div class="product">
+              <span class="thumb blue">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 7l.7-3.5h2.6L14 7M10 17l.7 3.5h2.6L14 17"/></svg>
+              </span>
+              <div>
+                <div class="p-name">Smartwatch Series X</div>
+                <div class="p-sub">Shopee · Filipinas</div>
+              </div>
+              <button type="button" class="bag-btn" aria-label="Adicionar smartwatch à sacola">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
+              </button>
+            </div>
+            <div class="card-foot">
+              <span class="code">BLM-38207</span>
+              <span class="group-tag">Grupo A</span>
+              <span class="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Ao vivo</span>
+            </div>
+          </article>
+
+          <!-- Espanha -->
+          <article class="card" data-search="tiktok shop espanha es espanhol espanol tenis blm-91563">
+            <div class="card-head">
+              <span class="plat-dot"></span>
+              <span class="name">TikTok Shop · Espanha</span>
+              <span class="cc">ES</span>
+              <button type="button" class="check-btn" aria-pressed="false" aria-label="Selecionar live da Espanha">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>
+              </button>
+            </div>
+            <div class="live-media">
+              <img src="img/95b794968f.webp" alt="Apresentadora espanhola sorrindo e mostrando um tênis branco e vermelho na live" loading="lazy" />
+              <span class="ao-vivo"><i></i>AO VIVO</span>
+              <span class="lang-pill">Espanhol</span>
+              <span class="viewers">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span data-viewers="967">967</span>
+              </span>
+              <div class="comments">
+                <span class="comment"><b>@lucia.madrid</b> ¡me encantan!</span>
+                <span class="comment"><b>@tienda.paco</b> pedido hecho</span>
+              </div>
+              <div class="caption">¡Solo por hoy!</div>
+              <div class="hearts" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+              </div>
+            </div>
+            <div class="product">
+              <span class="thumb amber">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5c2.8.4 5.5-.2 7.8-1.7l3.4-2.2c1.9 1.5 4.3 2.3 6.8 2.4v3H3v-1.5Z"/><path d="M6 16.5V8.8c1.8.6 3.3 1.7 4.4 3.2"/></svg>
+              </span>
+              <div>
+                <div class="p-name">Tênis Street Runner</div>
+                <div class="p-sub">TikTok Shop · Espanha</div>
+              </div>
+              <button type="button" class="bag-btn" aria-label="Adicionar tênis à sacola">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
+              </button>
+            </div>
+            <div class="card-foot">
+              <span class="code">BLM-91563</span>
+              <span class="group-tag">Grupo B</span>
+              <span class="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Ao vivo</span>
+            </div>
+          </article>
+        </div>
+        <div class="empty-state" id="emptyState">Nenhum celular encontrado para essa pesquisa.</div>
+      </div>
+
+      <aside class="side">
+        <div class="feed-wrap">
+          <div class="side-head">
+            <h2>Agora na operação</h2>
+            <span class="clock" data-clock>21:37</span>
           </div>
-          <p class="mphone__nav"><span>Celulares</span><span>Nuvem</span><span>Automação</span><span>Alertas</span></p>
+          <div class="feed" style="margin-top:14px">
+            <div class="feed-item">
+              <span class="f-ic f-amber">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+              </span>
+              <div>
+                <div class="f-title">Pedido pago na Shopee</div>
+                <div class="f-sub">Live das Filipinas · há 1 min</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="f-ic f-red">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2S9.4 5.3 12 2.8Z"/></svg>
+              </span>
+              <div>
+                <div class="f-title">Lives em 4 países agora</div>
+                <div class="f-sub">Espanha · Filipinas · Brasil · Colômbia</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="f-ic f-green">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg>
+              </span>
+              <div>
+                <div class="f-title">Venda confirmada no TikTok Shop</div>
+                <div class="f-sub">Live do Brasil · agora</div>
+              </div>
+            </div>
+            <div class="feed-item">
+              <span class="f-ic f-amber">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4L12 3.5Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.4" r=".4" fill="currentColor"/></svg>
+              </span>
+              <div>
+                <div class="f-title">1 celular precisa de atenção</div>
+                <div class="f-sub">Verificar conexão antes da próxima live</div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-brand">BLACK <span class="live-tag"><span>LIVE</span></span><span class="conta">Conta</span></div>
+            <div class="phone-search">
+              <span class="ps-input">Pesquisar</span>
+              <span class="ps-btn">Pesquisa em lote</span>
+            </div>
+            <div class="phone-tabs"><b>Todos</b><span>Autorizados</span><span>Grupos</span></div>
+            <div class="phone-tiles">
+              <div class="phone-tile dark">
+                <span class="t-lbl">Vitrine Sul</span>
+                <span class="t-clock" data-clock>21:37</span>
+                <span class="t-bar"><i></i></span>
+              </div>
+              <div class="phone-tile red">
+                <span class="t-lbl">Ofertas 24h</span>
+                <span class="t-clock" data-clock>21:37</span>
+                <span class="t-bar"><i></i></span>
+              </div>
+            </div>
+            <div class="phone-nav"><b>Celulares</b><span>Nuvem</span><span>Automação</span><span>Alertas</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="t-ic">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4s2-1.5 2-6.5Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+      </span>
+      <div>
+        <div class="t-title" id="toastTitle">Pedido pago na Shopee</div>
+        <div class="t-sub" id="toastSub">Live das Filipinas · há 1 min</div>
       </div>
-      <div class="float float--a"><span class="float__ico float__ico--sun"><svg><use href="#i-bell"/></svg></span><p><b>Pedido pago na Shopee</b><small>Live das Filipinas · há 1 min</small></p></div>
-      <div class="float float--b"><span class="float__ico float__ico--pink"><svg><use href="#i-globe"/></svg></span><p><b>Lives em 4 países agora</b><small>Espanha · Filipinas · Brasil · Colômbia</small></p></div>
     </div>
   </div>
-</section>
 
-<!-- APPS -->
-<section class="strip" aria-labelledby="apps-titulo">
-  <h2 id="apps-titulo" class="eyebrow eyebrow--center">Os apps em que você já vende e posta</h2>
-  <div class="marquee">
-    <ul class="marquee__track">
-      <li>TikTok Shop</li><li>Shopee</li><li>Instagram</li><li>Mercado Livre</li><li>TikTok</li><li>WhatsApp</li><li>YouTube</li><li>Kwai</li><li>Facebook</li><li>Pinterest</li><li>Telegram</li><li>+ 200 apps</li>
-      <li aria-hidden="true">TikTok Shop</li><li aria-hidden="true">Shopee</li><li aria-hidden="true">Instagram</li><li aria-hidden="true">Mercado Livre</li><li aria-hidden="true">TikTok</li><li aria-hidden="true">WhatsApp</li><li aria-hidden="true">YouTube</li><li aria-hidden="true">Kwai</li><li aria-hidden="true">Facebook</li><li aria-hidden="true">Pinterest</li><li aria-hidden="true">Telegram</li><li aria-hidden="true">+ 200 apps</li>
-    </ul>
-  </div>
-  <p class="note">212 apps instalam com um toque, e qualquer outro da Play Store também roda. As marcas citadas pertencem aos seus donos.</p>
-</section>
+  <section class="block" aria-label="Aplicativos">
+    <div class="sec-head center">
+      <h2 style="font-size:clamp(1.3rem,2.4vw,1.7rem)">Os apps em que você já vende e posta</h2>
+    </div>
+    <div class="apps">
+      <span>TikTok Shop</span><span>Shopee</span><span>Instagram</span><span>Mercado Livre</span><span>TikTok</span><span>WhatsApp</span><span>YouTube</span><span>Kwai</span><span>Facebook</span><span>Pinterest</span><span>Telegram</span><span>+ 200 apps</span>
+    </div>
+    <p class="apps-note">212 apps instalam com um toque, e qualquer outro da Play Store também roda. As marcas citadas pertencem aos seus donos.</p>
+  </section>
 
-<!-- O PAINEL POR DENTRO -->
-<section class="block block--night" id="painel" aria-labelledby="painel-titulo">
-  <div class="wrap">
-    <div class="head head--center">
-      <p class="eyebrow">O painel por dentro</p>
-      <h2 id="painel-titulo">Pensado para quem cuida de muitos celulares ao mesmo tempo.</h2>
+  <section class="block" id="recursos" aria-label="O painel por dentro">
+    <div class="sec-head center">
+      <span class="kicker">O painel por dentro</span>
+      <h2>Pensado para quem cuida de muitos celulares ao mesmo tempo.</h2>
       <p>Com um aparelho ou com dezenas, você opera tudo no mesmo painel, pelo computador ou pelo celular.</p>
     </div>
     <div class="bento">
-      <div class="bento__col">
-        <article class="tile">
-          <span class="ico"><svg><use href="#i-pin"/></svg></span>
-          <p class="big"><b>30</b> países</p>
-          <h3>Troque de país sem perder nada</h3>
-          <p>Idioma, fuso, GPS e chip, onde existir.</p>
-          <div class="cc-list"><span>BR</span><span>ES</span><span>PT</span><span>CO</span><span>JP</span><span>AE</span><span>US</span><span>PH</span><span>MX</span><span>GB</span><span>DE</span><span>TH</span><span>CL</span><span>KR</span><span>FR</span><span>ID</span><span>AR</span><span>IT</span><span>SG</span><span>CA</span><span>VN</span><span>PE</span><span>SA</span><span>AU</span><span>MY</span><span>TR</span><span>IN</span><span>ZA</span><span>NG</span><span>EG</span></div>
-        </article>
-        <article class="tile">
-          <span class="ico"><svg><use href="#i-zap"/></svg></span>
-          <h3>Operação em lote</h3>
-          <p>Mande a mesma ordem para até 16 celulares e veja o resultado de cada um.</p>
-          <ul class="ops">
-            <li>Idioma e fuso horário<em class="okt"><svg><use href="#i-check"/></svg>9 de 9</em></li>
-            <li>Reiniciar<em>•••</em></li>
-            <li>Proxy · Mover para grupo · Redefinir<em>•••</em></li>
-          </ul>
-        </article>
+      <div class="bcard">
+        <div class="big">30 <small>países</small></div>
+        <h3>Troque de país sem perder nada</h3>
+        <p>Idioma, fuso, GPS e chip, onde existir.</p>
+        <div class="chips"><span>BR</span><span>ES</span><span>PT</span><span>CO</span><span>JP</span><span>AE</span><span>US</span><span>PH</span><span>MX</span><span>GB</span><span>DE</span><span>TH</span><span>CL</span><span>KR</span><span>FR</span><span>ID</span><span>AR</span><span>IT</span><span>SG</span><span>CA</span><span>VN</span><span>PE</span><span>SA</span><span>AU</span><span>MY</span><span>TR</span><span>IN</span><span>ZA</span><span>NG</span><span>EG</span></div>
       </div>
-      <article class="tile tile--wide">
-        <span class="ico"><svg><use href="#i-layers"/></svg></span>
-        <h3>Controle de grupo: toque em um e até 16 repetem.</h3>
-        <p>Defina o celular principal, e cada toque, deslize ou texto digitado nele acontece ao mesmo tempo nos outros. Precisa tirar um da fila? Pause aquele aparelho e traga ele de volta depois.</p>
-        <span class="tag-y"><svg><use href="#i-zap"/></svg>Espelhando em 6 celulares</span>
-        <div class="group">
-          <div class="gmain"><span class="gmain__tag">Principal</span><div class="screen screen--b screen--tall"><span class="live">AO VIVO</span><span class="prod prod--b"></span><span class="shopbar"><i></i><b><svg><use href="#i-bag"/></svg></b></span></div></div>
-          <div class="gmini">
-            <div class="screen screen--b"><span class="live live--xs">AO VIVO</span><span class="prod prod--b"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
-            <div class="screen screen--a"><span class="live live--xs">AO VIVO</span><span class="prod prod--a"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
-            <div class="screen screen--c"><span class="live live--xs">AO VIVO</span><span class="prod prod--c"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
-            <div class="screen screen--c"><span class="live live--xs">AO VIVO</span><span class="prod prod--c"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
-            <div class="screen screen--b"><span class="live live--xs">AO VIVO</span><span class="prod prod--b"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
-            <div class="screen screen--a"><span class="live live--xs">AO VIVO</span><span class="prod prod--a"></span><span class="okc"><svg><use href="#i-check"/></svg></span></div>
+      <div class="bcard wide">
+        <div class="group-live">
+          <div>
+            <h3 style="margin-top:0">Controle de grupo: toque em um e até 16 repetem.</h3>
+            <p>Defina o celular principal, e cada toque, deslize ou texto digitado nele acontece ao mesmo tempo nos outros. Precisa tirar um da fila? Pause aquele aparelho e traga ele de volta depois.</p>
+            <div class="chips"><span class="txt">⚡ Espelhando em 6 celulares</span></div>
+          </div>
+          <div class="mirror" role="img" aria-label="Celular principal ao vivo com uma apresentadora segurando uma caixa de som vermelha, espelhado em seis celulares menores ao vivo no Brasil, Espanha, Filipinas, Colômbia, Portugal e México">
+            <figure class="phone-live main" aria-hidden="true">
+              <span class="principal-tag">Principal</span>
+              <div class="screen">
+                <img src="img/46ff971387.webp" alt="" loading="lazy" />
+                <span class="ao-vivo"><i></i>AO VIVO</span>
+                <span class="touch-ripple"></span>
+                <div class="hearts">
+                  <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+                </div>
+                <div class="product-bar">
+                  <div><div class="p-name">Caixa de som</div><div class="p-sub">Oferta da LIVE</div></div>
+                  <span class="bag"><svg class="ic" viewBox="0 0 24 24"><path d="M5.5 8h13l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H8.4a1.8 1.8 0 0 1-1.8-1.6L5.5 8Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></svg></span>
+                </div>
+              </div>
+            </figure>
+            <div class="mirror-grid" aria-hidden="true">
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">BR</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">ES</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">PH</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">CO</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">PT</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+              <figure class="phone-live"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span><span class="cc-chip">MX</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+            </div>
           </div>
         </div>
-      </article>
-      <article class="tile tile--half">
-        <span class="ico"><svg><use href="#i-wrench"/></svg></span>
-        <h3>Cada celular com o próprio menu de ajustes</h3>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Operação em lote</h3>
+        <p>Mande a mesma ordem para até 16 celulares e veja o resultado de cada um.</p>
+        <div class="chips"><span class="txt">Idioma e fuso horário ✓ 9 de 9</span><span class="txt">Reiniciar</span><span class="txt">Proxy · Mover para grupo · Redefinir</span></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Cada celular com o próprio menu de ajustes</h3>
         <p>Você resolve na hora, pelo painel, e não precisa esperar o suporte.</p>
-        <div class="pills"><span>Root</span><span>Novo dispositivo em um clique</span><span>Clonar</span><span>Backup</span><span>10 modelos de aparelho</span><span>Renomear e observações</span><span>Substituir aparelho</span><span>Transferir para outra conta</span></div>
-      </article>
-      <article class="tile tile--half">
-        <span class="ico"><svg><use href="#i-drive"/></svg></span>
-        <h3>20 GB de HD virtual e vídeo direto na câmera</h3>
+        <div class="chips"><span class="txt">Root</span><span class="txt">Novo dispositivo em um clique</span><span class="txt">Clonar</span><span class="txt">Backup</span><span class="txt">10 modelos de aparelho</span><span class="txt">Substituir aparelho</span></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">20 GB de HD virtual e vídeo direto na câmera</h3>
         <p>Guarde os seus vídeos e coloque qualquer um deles na câmera do celular que escolher. Arquivos grandes são divididos em partes e mantêm a qualidade.</p>
-        <div class="pills"><span>Espaço extra quando precisar</span><span>MP4, MOV e M4V</span><span>Sem limite por vídeo</span></div>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-bot"/></svg></span>
-        <h3>Automações prontas para rodar</h3>
+        <div class="chips"><span class="txt">MP4, MOV e M4V</span><span class="txt">Sem limite por vídeo</span><span class="txt">Espaço extra quando precisar</span></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Automações prontas para rodar</h3>
         <p>Pegue um modelo na loja do painel e rode em 1 até 16 celulares. Você acompanha cada tarefa e interrompe a hora que quiser.</p>
-        <div class="pills"><span>Tarefas e horários</span><span>Parar a qualquer hora</span><span>Loja de modelos</span><span>Todas as plataformas</span></div>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-bell"/></svg></span>
-        <h3>Avisos que chegam no seu bolso</h3>
+        <div class="chips"><span class="txt">Tarefas e horários</span><span class="txt">Parar a qualquer hora</span><span class="txt">Loja de modelos</span></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Avisos que chegam no seu bolso</h3>
         <p>Uma venda, um pedido de verificação ou uma LIVE caindo fazem o seu celular tocar, mesmo com o app fechado.</p>
-        <div class="notif"><span class="float__ico float__ico--sun"><svg><use href="#i-bell"/></svg></span><p><b>Pedido pago na Shopee</b><small>Ofertas 24h · há 1 min</small></p></div>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-grid"/></svg></span>
-        <p class="big"><b>212</b> apps</p>
+        <div class="chips"><span class="txt">🔔 Pedido pago na Shopee · há 1 min</span></div>
+      </div>
+      <div class="bcard">
+        <div class="big">212 <small>apps</small></div>
         <h3>Prontos para instalar num toque</h3>
-        <div class="pills"><span>Redes sociais e lives</span><span>Pagamentos</span><span>Vendas</span><span>Vídeo e foto</span><span>Ferramentas</span><span>Mensagens</span></div>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-shield"/></svg></span>
-        <h3>Login em duas etapas</h3>
-        <p>Proteja a sua conta com um código enviado por e-mail ou gerado no app autenticador.</p>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-globe"/></svg></span>
-        <h3>IP de São Paulo já incluído</h3>
+        <div class="chips"><span class="txt">Redes sociais e lives</span><span class="txt">Pagamentos</span><span class="txt">Vendas</span><span class="txt">Vídeo e foto</span><span class="txt">Mensagens</span></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">IP de São Paulo já incluído</h3>
         <p>Cada celular sai com IP de São Paulo. Se precisar de outro país, compre proxy fixo ou por GB dentro do painel, ou conecte o seu (SOCKS5 ou HTTP).</p>
-      </article>
-      <article class="tile">
-        <span class="ico"><svg><use href="#i-users"/></svg></span>
-        <h3>Equipe e acessos</h3>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Equipe e acessos</h3>
         <p>Libere cada celular para quem precisa e escolha o que a pessoa pode fazer e até quando. São até 10 pessoas por celular, e o histórico registra cada ação.</p>
-        <div class="avs"><span class="av av--2">JO</span><span class="av av--3">MA</span><span class="av av--1">RA</span><span class="av av--4">LU</span><span class="av av--5">+5</span></div>
-      </article>
+        <div class="avatars" aria-hidden="true"><i style="background:#7c3aed">JO</i><i style="background:#c2410c">MA</i><i style="background:#0f766e">RA</i><i style="background:#2563eb">LU</i><i style="background:#e0112f">+5</i></div>
+      </div>
+      <div class="bcard">
+        <h3 style="margin-top:0">Login em duas etapas</h3>
+        <p>Proteja a sua conta com um código enviado por e-mail ou gerado no app autenticador.</p>
+      </div>
     </div>
-    <p class="bento__note">Todos os planos trazem tudo isso, inclusive o teste de 2 dias.</p>
-  </div>
-</section>
+    <p class="apps-note">Todos os planos trazem tudo isso, inclusive o teste de 2 dias.</p>
+  </section>
 
-<!-- COMO COMEÇAR -->
-<section class="block block--tight" id="como-funciona" aria-labelledby="como-titulo">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Como começar</p>
-      <h2 id="como-titulo">Você paga e, em poucos minutos, o celular aparece no painel.</h2>
+  <section class="block" id="como-funciona" aria-label="Como começar">
+    <div class="sec-head">
+      <span class="kicker">Como começar</span>
+      <h2>Você paga e, em poucos minutos, o celular aparece no painel.</h2>
       <p>Nada para instalar no computador.</p>
     </div>
-    <ol class="steps">
-      <li><span>1</span><h3>Abra a sua conta</h3><p>Só com o e-mail. Se quiser, ative a verificação em duas etapas.</p></li>
-      <li><span>2</span><h3>Escolha o plano</h3><p>Teste de 2 dias, mensal, 90 dias ou anual, com quantos celulares precisar.</p></li>
-      <li><span>3</span><h3>O celular é preparado</h3><p>A preparação é automática, e em poucos minutos o aparelho surge no painel.</p></li>
-      <li><span>4</span><h3>Mãos à obra</h3><p>Instale os seus apps, monte os grupos e convide a equipe.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PARA QUEM É -->
-<section class="block" id="para-quem" aria-labelledby="para-quem-titulo">
-  <div class="wrap">
-    <div class="head head--center">
-      <p class="eyebrow">Para quem é</p>
-      <h2 id="para-quem-titulo">Escolha o seu tipo de operação e veja o celular trabalhando nela.</h2>
-      <p>Agências, lojas, criadores e afiliados montam o painel de jeitos diferentes. Clique na aba mais parecida com o seu dia a dia.</p>
+    <div class="steps4">
+      <div class="step"><div class="n">1</div><h3>Abra a sua conta</h3><p>Só com o e-mail. Se quiser, ative a verificação em duas etapas.</p></div>
+      <div class="step"><div class="n">2</div><h3>Escolha o plano</h3><p>Teste de 2 dias, mensal, 90 dias ou anual, com quantos celulares precisar.</p></div>
+      <div class="step"><div class="n">3</div><h3>O celular é preparado</h3><p>A preparação é automática, e em poucos minutos o aparelho surge no painel.</p></div>
+      <div class="step"><div class="n">4</div><h3>Mãos à obra</h3><p>Instale os seus apps, monte os grupos e convide a equipe.</p></div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Tipo de trabalho">
-      <button role="tab" aria-selected="true" aria-controls="uc-lives" id="t-lives"><svg><use href="#i-radio"/></svg>Lives</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-lojas" tabindex="-1" id="t-lojas"><svg><use href="#i-store"/></svg>Lojas e marketplace</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-afiliados" tabindex="-1" id="t-afiliados"><svg><use href="#i-mega"/></svg>Afiliados</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-agencias" tabindex="-1" id="t-agencias"><svg><use href="#i-brief"/></svg>Agências</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-paises" tabindex="-1" id="t-paises"><svg><use href="#i-globe"/></svg>Outros países</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-criadores" tabindex="-1" id="t-criadores"><svg><use href="#i-clap"/></svg>Criadores</button>
-      <button role="tab" aria-selected="false" aria-controls="uc-testes" tabindex="-1" id="t-testes"><svg><use href="#i-flask"/></svg>Testes e treinamento</button>
+  </section>
+
+  <section class="block" id="para-quem" aria-label="Para quem é">
+    <div class="sec-head center">
+      <span class="kicker">Para quem é</span>
+      <h2>Escolha o seu tipo de operação e veja o celular trabalhando nela.</h2>
+      <p>Agências, lojas, criadores, afiliados e quem faz farm de contas montam o painel de jeitos diferentes. Toque na aba mais parecida com o seu dia a dia.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Tipos de operação">
+      <button type="button" role="tab" data-tab="lives" aria-selected="true">Lives 24h</button>
+      <button type="button" role="tab" data-tab="lojas" aria-selected="false">Lojas e marketplaces</button>
+      <button type="button" role="tab" data-tab="farm" aria-selected="false">Farm de contas</button>
+      <button type="button" role="tab" data-tab="afiliados" aria-selected="false">Afiliados</button>
+      <button type="button" role="tab" data-tab="agencias" aria-selected="false">Agências</button>
+      <button type="button" role="tab" data-tab="paises" aria-selected="false">Outros países</button>
     </div>
 
-    <div class="uc" id="uc-lives" role="tabpanel" aria-labelledby="t-lives">
-      <div class="uc__text">
-        <p class="uc__q">“E se a LIVE cair às 3 da manhã?”</p>
+    <div class="tab-panel" data-tab-panel="lives">
+      <div>
+        <div class="quote">“E se a LIVE cair às 3 da manhã?”</div>
         <h3>Proteções ligadas, aviso no seu bolso e o relatório de cada LIVE.</h3>
         <p>Escolha as proteções que combinam com a sua conta. Quando algo pedir a sua atenção, o seu celular toca.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Relatório de cada LIVE, celular por celular</li>
-          <li><svg><use href="#i-check"/></svg>LIVE encerrada na hora se houver violação</li>
-          <li><svg><use href="#i-check"/></svg>Aviso quando a plataforma pedir verificação</li>
-          <li><svg><use href="#i-check"/></svg>Tela preta se o vídeo parar por 30 segundos</li>
+        <ul class="checklist">
+          <li>Relatório de cada LIVE, celular por celular</li>
+          <li>LIVE encerrada na hora se houver violação</li>
+          <li>Aviso quando a plataforma pedir verificação</li>
+          <li>Tela preta se o vídeo parar por 30 segundos</li>
         </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar a minha LIVE por 2 dias</a>
+        <a class="btn btn-red" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Testar a minha LIVE por 2 dias</a>
       </div>
-      <div class="mock">
-        <div class="mock__head"><b>Proteções da LIVE</b><span class="mbtn">Salvar</span></div>
-        <p class="mock__sub">Ofertas 24h · BLM-38207</p>
-        <ul class="mlist mlist--sw">
-          <li><p><b>Alerta de verificação</b><small>Som no seu celular</small></p><span class="sw on"></span></li>
-          <li><p><b>Encerrar por violação</b><small>Para a live no aviso</small></p><span class="sw on"></span></li>
-          <li><p><b>Encerrar após 4 horas</b><small>Horário escolhido por você</small></p><span class="sw"></span></li>
-          <li><p><b>Tela preta após 30 s</b><small>Se o vídeo travar</small></p><span class="sw on"></span></li>
-        </ul>
+      <div class="protect">
+        <div class="protect-head"><b>Proteções da LIVE</b><span class="saved" id="savedTag">✓ Salvo</span></div>
+        <div class="sub">Ofertas 24h · BLM-38207 — toque para ligar e desligar</div>
+        <button type="button" class="toggle-row" role="switch" aria-checked="true"><span><b>Alerta de verificação</b><span>Som no seu celular</span></span><span class="switch"></span></button>
+        <button type="button" class="toggle-row" role="switch" aria-checked="true"><span><b>Encerrar por violação</b><span>Para a live no aviso</span></span><span class="switch"></span></button>
+        <button type="button" class="toggle-row" role="switch" aria-checked="false"><span><b>Encerrar após 4 horas</b><span>Horário escolhido por você</span></span><span class="switch"></span></button>
+        <button type="button" class="toggle-row" role="switch" aria-checked="true"><span><b>Tela preta após 30 s</b><span>Se o vídeo travar</span></span><span class="switch"></span></button>
       </div>
     </div>
 
-    <div class="uc" id="uc-lojas" role="tabpanel" aria-labelledby="t-lojas" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“A sua loja tem um celular só dela?”</p>
-        <h3>O app da loja aberto o tempo todo, no mesmo aparelho e no mesmo IP.</h3>
-        <p>Shopee, Mercado Livre e TikTok Shop ficam logados dia e noite. Quando alguém precisar ver a tela, você manda um link e a senha continua só com você.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Todo celular sai com IP de São Paulo</li>
-          <li><svg><use href="#i-check"/></svg>Apps de venda logados 24 horas por dia</li>
-          <li><svg><use href="#i-check"/></svg>Aviso de venda com som no seu celular, até com o app fechado</li>
-          <li><svg><use href="#i-check"/></svg>Link de tela compartilhada que vale de 1 hora a 7 dias</li>
+    <div class="tab-panel" data-tab-panel="lojas" hidden>
+      <div>
+        <div class="quote">“Quantas vezes a sua equipe troca de celular por dia?”</div>
+        <h3>Cada loja no seu celular. A equipe toda no mesmo painel.</h3>
+        <p>Separe as contas de cada loja em celulares próprios, organize por grupos e dê a cada pessoa acesso só ao que ela precisa, pelo tempo que você escolher.</p>
+        <ul class="checklist">
+          <li>Grupos por loja e pesquisa por nome, código ou observação</li>
+          <li>Equipe com permissões e prazo, até 10 pessoas por celular</li>
+          <li>Histórico da equipe: veja quem fez o quê</li>
+          <li>Operação em lote para cuidar de todas as lojas de uma vez</li>
         </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar com a minha loja por 2 dias</a>
+        <a class="btn btn-red" href="#precos">Ver os planos por celular</a>
       </div>
-      <div class="mock">
-        <div class="mock__head"><b>Link da tela</b><span class="mbtn">Gerar link</span></div>
-        <p class="mock__sub">A pessoa vê a tela e não entra na conta.</p>
-        <ul class="mlist">
-          <li><span class="av av--h"><svg><use href="#i-store"/></svg></span><p><b>Vitrine Norte · TikTok Shop</b><small>Link válido por 3 dias</small></p><em class="badge badge--ok">Ativo</em></li>
-          <li><span class="av av--h"><svg><use href="#i-store"/></svg></span><p><b>Outlet Duna · Shopee</b><small>Expirou hoje às 07:30</small></p><em class="badge">Expirado</em></li>
-          <li><span class="av av--h"><svg><use href="#i-store"/></svg></span><p><b>Vitrine Norte · Mercado Livre</b><small>Link válido por 12 horas</small></p><em class="badge badge--ok">Ativo</em></li>
-        </ul>
+      <div class="protect">
+        <div class="protect-head"><b>Equipe</b></div>
+        <div class="sub">Quem entra em cada celular, e até quando</div>
+        <div class="chips"><span class="txt">Loja Centro · 3 celulares</span><span class="txt">Ofertas 24h · todos</span><span class="txt">Vitrine Sul · 7 dias</span></div>
+        <div class="avatars" aria-hidden="true"><i style="background:#7c3aed">JO</i><i style="background:#c2410c">MA</i><i style="background:#0f766e">RA</i><i style="background:#2563eb">LU</i><i style="background:#e0112f">+5</i></div>
       </div>
     </div>
 
-    <div class="uc" id="uc-afiliados" role="tabpanel" aria-labelledby="t-afiliados" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“Você sabe quanto cada operação custa no fim do mês?”</p>
-        <h3>Cada operação no seu celular, com o custo fixo de cada um.</h3>
-        <p>Separe as operações em aparelhos diferentes, junte em grupos e mande a mesma tarefa para todos de uma vez.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Automações a partir de modelos prontos</li>
-          <li><svg><use href="#i-check"/></svg>Preço fixo por celular, sem conta de minutos</li>
-          <li><svg><use href="#i-check"/></svg>Use o seu proxy ou um de outro país</li>
-          <li><svg><use href="#i-check"/></svg>Grupos e lotes de até 16 celulares</li>
+    <div class="tab-panel" data-tab-panel="farm" hidden>
+      <div>
+        <div class="quote">“Conta nova no mesmo aparelho e no mesmo IP das outras não dura.”</div>
+        <h3>Cada conta no seu próprio celular, com IP e identidade separados.</h3>
+        <p>Quem cria contas para vender precisa de isolamento e organização: um aparelho por conta, sem misturar sessão, rede nem rotina com as vizinhas — e tudo visível num painel só, mesmo com dezenas de contas em aquecimento.</p>
+        <ul class="checklist">
+          <li>Um celular por conta: sessão e apps isolados em cada aparelho</li>
+          <li>IP separado por aparelho com proxy próprio (SOCKS5 ou HTTP); IP de São Paulo já incluído</li>
+          <li>Identidade própria por celular: modelo de aparelho, idioma, fuso e GPS entre 30 países</li>
+          <li>Organização por conta ou cliente: grupos, nome, código e observação em cada celular</li>
+          <li>Aquecimento com rotina: automações com tarefas e horários, e controle de grupo para repetir o mesmo passo em até 16 aparelhos</li>
+          <li>Backup e clone para guardar a conta pronta, e transferência de aparelho quando ela muda de dono</li>
         </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar a minha operação por 2 dias</a>
+        <p style="font-size:13.5px">Nenhum aparelho, país ou IP garante que uma conta será aprovada ou mantida por uma plataforma. Siga as regras de cada plataforma, inclusive as de criação, uso e transferência de contas.</p>
+        <a class="btn btn-red" href="#precos">Calcular o custo por conta</a>
       </div>
-      <div class="mock">
-        <div class="mock__head"><b>Operação em lote</b><span class="mbtn">Rodar</span></div>
-        <p class="mock__sub">Grupo “Revenda CO” · 9 celulares</p>
-        <ul class="mlist">
-          <li><span class="av av--h"><svg><use href="#i-globe"/></svg></span><p><b>Idioma e fuso horário</b><small>Espanhol · Bogotá</small></p><em class="badge badge--ok">9 de 9</em></li>
-          <li><span class="av av--h"><svg><use href="#i-refresh"/></svg></span><p><b>Reiniciar</b><small>Todos os celulares do grupo</small></p><em class="badge">rodando</em></li>
-          <li><span class="av av--h"><svg><use href="#i-layers"/></svg></span><p><b>Mover para grupo</b><small>Revenda CO · madrugada</small></p><em class="badge">na fila</em></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="uc" id="uc-agencias" role="tabpanel" aria-labelledby="t-agencias" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“A sua equipe ainda passa o celular de mão em mão?”</p>
-        <h3>Um celular para cada cliente e a equipe inteira no mesmo painel.</h3>
-        <p>Coloque as contas de cada cliente em aparelhos separados, agrupe por cliente e libere para cada pessoa só o que ela precisa, com data para o acesso acabar.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Um toque no celular principal se repete em até 16</li>
-          <li><svg><use href="#i-check"/></svg>Até 10 pessoas por celular, cada uma com permissão e prazo</li>
-          <li><svg><use href="#i-check"/></svg>Grupos por cliente e busca por nome, código ou observação</li>
-          <li><svg><use href="#i-check"/></svg>Histórico que mostra quem mexeu em qual celular, e quando</li>
-        </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar com a minha agência por 2 dias</a>
-      </div>
-      <div class="mock">
-        <div class="mock__head"><b>Pessoas com acesso</b><span class="mbtn"><svg><use href="#i-users"/></svg>Convidar pessoa</span></div>
-        <p class="mock__sub">Quem entra em cada celular e por quanto tempo.</p>
-        <ul class="mlist">
-          <li><span class="av av--2">JO</span><p><b>joao@studiomkt.com.br</b><small>Tela · Apps · Reinício</small></p><em class="badge badge--ok">Acesso total</em></li>
-          <li><span class="av av--3">MA</span><p><b>mari@lojaduna.com</b><small>Só ver a tela · 1 celular</small></p><em class="badge badge--warn">3 dias</em></li>
-          <li><span class="av av--1">RA</span><p><b>rafa@studiomkt.com.br</b><small>Marca Lumi · Marca Duna · 4 celulares</small></p><em class="badge">até 15/01</em></li>
-          <li><span class="av av--h"><svg><use href="#i-history"/></svg></span><p><b>Histórico da equipe</b><small>João reiniciou “Duna · TikTok” às 09:47</small></p></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="uc" id="uc-paises" role="tabpanel" aria-labelledby="t-paises" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“Você vende para fora do Brasil?”</p>
-        <h3>Idioma, fuso e GPS do país onde a sua loja vende.</h3>
-        <p>Troque a região do celular entre 30 países. Para ter o IP do país, contrate um proxy de lá, vendido à parte. Nenhum país ou IP garante que uma conta será aprovada.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Lives de vários países no mesmo painel</li>
-          <li><svg><use href="#i-check"/></svg>Chip do país, quando disponível</li>
-          <li><svg><use href="#i-check"/></svg>Proxy do país só quando você precisar</li>
-          <li><svg><use href="#i-check"/></svg>Idioma, fuso horário e GPS do país escolhido</li>
-        </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar em outro país por 2 dias</a>
-      </div>
-      <div class="mock">
-        <div class="mock__head"><b>Mudar região</b><span class="mbtn">Aplicar</span></div>
-        <p class="mock__sub">Escolha o país do celular</p>
-        <ul class="mlist">
-          <li class="is-sel"><span class="av av--h">ES</span><p><b>Espanha</b><small>Espanhol · GMT+1 · Madri</small></p><em class="badge badge--ok">Escolhido</em></li>
-          <li><span class="av av--h">CO</span><p><b>Colômbia</b><small>Espanhol · GMT-5 · Bogotá</small></p></li>
-          <li><span class="av av--h">JP</span><p><b>Japão</b><small>Japonês · GMT+9 · Tóquio</small></p></li>
-          <li><span class="av av--h">AE</span><p><b>Emirados Árabes</b><small>Árabe · GMT+4 · Dubai</small></p></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="uc" id="uc-criadores" role="tabpanel" aria-labelledby="t-criadores" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“Quantos perfis você alimenta hoje?”</p>
-        <h3>Cada perfil no próprio celular, com os vídeos guardados ao lado.</h3>
-        <p>Os vídeos ficam no HD virtual de cada aparelho, prontos para postar ou para entrar na câmera durante a LIVE.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>MP4, MOV e M4V de qualquer tamanho</li>
-          <li><svg><use href="#i-check"/></svg>Backup e clone do celular num clique</li>
-          <li><svg><use href="#i-check"/></svg>Postagem automática a partir de modelos prontos</li>
-          <li><svg><use href="#i-check"/></svg>20 GB de HD virtual por celular</li>
-        </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar com os meus perfis por 2 dias</a>
-      </div>
-      <div class="mock">
-        <div class="mock__head"><b>HD virtual</b><span class="mbtn">Enviar vídeo</span></div>
-        <p class="mock__sub">7,9 GB de 20 GB usados</p>
-        <span class="meter"><i style="width:40%"></i></span>
-        <ul class="mlist">
-          <li><span class="av av--h"><svg><use href="#i-video"/></svg></span><p><b>abertura-oferta.mp4</b><small>2,3 GB · enviado agora</small></p><em class="badge">Na câmera</em></li>
-          <li><span class="av av--h"><svg><use href="#i-video"/></svg></span><p><b>demo-produto-azul.mov</b><small>615 MB · há 3 dias</small></p></li>
-          <li><span class="av av--h"><svg><use href="#i-video"/></svg></span><p><b>corte-reels-07.m4v</b><small>288 MB · semana passada</small></p></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="uc" id="uc-testes" role="tabpanel" aria-labelledby="t-testes" hidden>
-      <div class="uc__text">
-        <p class="uc__q">“Precisa de um Android para testar hoje?”</p>
-        <h3>Teste o seu app ou treine a equipe num Android que fica na nuvem.</h3>
-        <p>Instale, teste, apague tudo e volte ao ponto exato com backup e clone, e economize a compra de aparelhos.</p>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Backup, clone e aparelho novo num clique</li>
-          <li><svg><use href="#i-check"/></svg>10 modelos de aparelho para escolher</li>
-          <li><svg><use href="#i-check"/></svg>A equipe treina no mesmo celular, cada um com o seu acesso</li>
-          <li><svg><use href="#i-check"/></svg>Root liberado quando você precisar</li>
-        </ul>
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Testar o Android por 2 dias</a>
-      </div>
-      <div class="mock">
-        <div class="mock__head"><b>Menu do celular</b><span class="mbtn">BLM-64480</span></div>
-        <p class="mock__sub">Tudo na hora, sem abrir chamado.</p>
-        <ul class="mlist">
-          <li><span class="av av--h"><svg><use href="#i-layers"/></svg></span><p><b>Clonar celular</b><small>Gera uma cópia idêntica</small></p></li>
-          <li><span class="av av--h"><svg><use href="#i-drive"/></svg></span><p><b>Fazer backup</b><small>Último: ontem às 22:41</small></p></li>
-          <li><span class="av av--h"><svg><use href="#i-refresh"/></svg></span><p><b>Novo dispositivo</b><small>Pixel 7 · Galaxy A54 · +8 modelos</small></p></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PREÇO FECHADO -->
-<section class="block block--tight" id="comparar" aria-labelledby="comparar-titulo">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Preço fechado</p>
-      <h2 id="comparar-titulo">O celular fica ligado o mês inteiro e o preço não muda.</h2>
-    </div>
-    <div class="minutes"><b>43.200</b><p>minutos tem um mês inteiro com o celular ligado. Nenhum deles aparece na sua fatura.</p></div>
-    <div class="vs">
-      <div class="vs__card">
-        <p class="eyebrow eyebrow--muted">Cobrança por uso</p>
-        <h3>O modelo que muita ferramenta usa</h3>
-        <ul class="xlist">
-          <li><svg><use href="#i-x"/></svg>O valor da fatura só aparece no fim do mês</li>
-          <li><svg><use href="#i-x"/></svg>Cada minuto ligado vira cobrança</li>
-          <li><svg><use href="#i-x"/></svg>Rede e proxy, muitas vezes, cobrados por fora</li>
-          <li><svg><use href="#i-x"/></svg>Perfil ou aparelho pago separado</li>
-        </ul>
-      </div>
-      <div class="vs__card vs__card--dark">
-        <p class="eyebrow">Black Live Mobile</p>
-        <h3>Um preço por celular, com tudo incluído.</h3>
-        <ul class="checks">
-          <li><svg><use href="#i-check"/></svg>Cancelamento pelo próprio painel, sem fidelidade</li>
-          <li><svg><use href="#i-check"/></svg>Ligado 24 horas, sem contador de minutos</li>
-          <li><svg><use href="#i-check"/></svg>Proteções da LIVE, automações e 212 apps</li>
-          <li><svg><use href="#i-check"/></svg>20 GB de HD virtual, backup e clone</li>
-          <li><svg><use href="#i-check"/></svg>IP de São Paulo incluído, ou o seu proxy se preferir</li>
-          <li><svg><use href="#i-check"/></svg>Equipe, grupos, controle de grupo e lotes</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VINDO DE OUTRA FERRAMENTA -->
-<section class="block block--tight" id="mudar" aria-labelledby="mudar-titulo">
-  <div class="wrap">
-    <div class="bigcard">
-      <div class="bigcard__text">
-        <p class="eyebrow">Vindo de outra ferramenta?</p>
-        <h2 id="mudar-titulo">Já paga outro celular na nuvem? Coloque as duas contas lado a lado.</h2>
-        <p>Antes de trocar, compare o que você paga hoje com o que recebe. Se quiser, mande por e-mail quantos celulares usa e para quê, e a gente devolve como ficaria aqui, com preço fechado.</p>
-        <div class="btns">
-          <a class="btn btn--pink btn--lg" href="mailto:[preencher]?subject=Quero%20comparar%20com%20a%20Black%20Live%20Mobile"><svg><use href="#i-msg"/></svg>Pedir a comparação por e-mail</a>
-          <a class="btn btn--light btn--lg" href="#" data-action="purchase">Fazer o teste de 2 dias</a>
+      <div class="protect">
+        <div class="protect-head"><b>Farm organizada</b></div>
+        <div class="sub">Uma conta por celular, cada uma no seu grupo</div>
+        <div class="chips"><span class="txt">Conta 01 · BR · proxy próprio</span><span class="txt">Conta 02 · BR · aquecendo</span><span class="txt">Conta 03 · ES · pronta</span><span class="txt">Cliente A · 6 contas</span><span class="txt">Cliente B · 4 contas</span></div>
+        <div class="mirror compact" role="img" aria-label="Quatro celulares, um para cada conta, cada um com a sua apresentadora e o rótulo Conta 01 a Conta 04" style="margin-top:16px">
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="conta-tag">Conta 01</span></div></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/fc40bef86b.webp" alt="" loading="lazy" /><span class="conta-tag">Conta 02</span></div></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/95b794968f.webp" alt="" loading="lazy" /><span class="conta-tag">Conta 03</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/afaf4c478e.webp" alt="" loading="lazy" /><span class="conta-tag">Conta 04</span></div></figure>
         </div>
       </div>
-      <ol class="qs">
-        <li><span>1</span><p><b>Seus apps</b>Os aplicativos que você usa abrem e ficam abertos?</p></li>
-        <li><span>2</span><p><b>Forma de cobrança</b>Cobra por minuto, por perfil e por rede, ou um valor único por celular?</p></li>
-        <li><span>3</span><p><b>Saída</b>Dá para cancelar pelo painel, sem multa nem fidelidade?</p></li>
-        <li><span>4</span><p><b>Ligado sozinho</b>O celular segue ligado quando o seu computador desliga?</p></li>
-        <li><span>5</span><p><b>Atendimento</b>Alguém responde em português quando você precisa?</p></li>
-        <li><span>6</span><p><b>O que já vem</b>IP, HD virtual, equipe e automação estão no preço ou são extras?</p></li>
-      </ol>
     </div>
-  </div>
-</section>
 
-<!-- APP -->
-<section class="block" id="app" aria-labelledby="app-titulo">
-  <div class="wrap split">
-    <div class="split__text">
-      <p class="eyebrow">No seu bolso</p>
-      <h2 id="app-titulo">O painel inteiro cabe no seu celular.</h2>
-      <p class="lead">Acompanhe os celulares, as proteções e as lives de qualquer lugar e receba os avisos no momento em que acontecem.</p>
-      <div class="store">
-        <h3>No iPhone</h3>
-        <p>Baixe o app na App Store e entre com a mesma conta. Outra opção é abrir o painel no Safari, tocar em Compartilhar e depois em Adicionar à Tela de Início.</p>
-        <a class="btn btn--pink" href="#" data-action="app-store">Baixar na App Store</a>
+    <div class="tab-panel" data-tab-panel="afiliados" hidden>
+      <div>
+        <div class="quote">“Um produto, dez contas, zero aparelho na mesa.”</div>
+        <h3>Repita o que funciona em até 16 celulares de uma vez.</h3>
+        <p>Monte a operação em um celular e espelhe para os outros com o controle de grupo. Automações prontas rodam nos horários que você definir.</p>
+        <ul class="checklist">
+          <li>Controle de grupo: toque em um, até 16 repetem</li>
+          <li>Automações com tarefas e horários</li>
+          <li>Clone um celular pronto em um clique</li>
+          <li>Avisos de venda chegando no seu bolso</li>
+        </ul>
+        <a class="btn btn-red" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Começar com o teste de 2 dias</a>
       </div>
-      <div class="store">
-        <h3>No Android</h3>
-        <p>Baixe o app Black Live Mobile no Google Play e entre com a mesma conta. Outra opção é abrir o painel no Chrome e tocar em Instalar app.</p>
-        <a class="btn btn--pink" href="#" data-action="play-store"><svg><use href="#i-play"/></svg>Baixar no Google Play</a>
-      </div>
-    </div>
-    <div class="phones3" aria-hidden="true">
-      <div class="mphone mphone--static">
-        <div class="mphone__in">
-          <p class="mphone__top">Relatório<span class="mphone__acc">Hoje</span></p>
-          <p class="mphone__tabs"><b>Hoje</b><span>Semana</span><span>Mês</span></p>
-          <div class="mphone__card"><b>Relatório das lives</b><small>Estado da LIVE e prazos por perfil</small></div>
-          <div class="mphone__card"><small><b>5</b> em LIVE · <b>1</b> terminando em 10 min</small></div>
-          <div class="mphone__card"><small>Ofertas 24h · 7 h 05 min no ar</small></div>
-          <div class="mphone__card"><small>Vitrine Sul · 3 h 18 min no ar</small></div>
+      <div class="protect">
+        <div class="protect-head"><b>Espelhando agora</b></div>
+        <div class="sub">Um principal comandando o grupo</div>
+        <div class="mirror compact" role="img" aria-label="Celular principal ao vivo espelhando a mesma apresentadora em três celulares menores ao vivo">
+          <figure class="phone-live main" aria-hidden="true"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="conta-tag amber">Principal</span></div></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
+          <figure class="phone-live" aria-hidden="true"><div class="screen"><img src="img/46ff971387.webp" alt="" loading="lazy" /><span class="ao-vivo"><i></i>AO VIVO</span></div><span class="check-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span></figure>
         </div>
       </div>
-      <div class="mphone mphone--static mphone--up">
-        <div class="mphone__in">
-          <p class="mphone__top"><span class="wm wm--xs"><span>BLACK</span><span class="wm__box">LIVE</span></span><span class="mphone__acc">Conta</span></p>
-          <p class="mphone__search"><span>Pesquisar</span><b>Pesquisa em lote</b></p>
-          <p class="mphone__tabs"><b>Todos</b><span>Autorizados</span><span>Grupos</span></p>
-          <p class="mphone__op">Operação em lote ›</p>
-          <div class="mphone__grid">
-            <div><p>Vitrine Sul</p><span class="mini mini--a">21:37</span></div>
-            <div><p>Ofertas 24h</p><span class="mini mini--b">21:37</span></div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="agencias" hidden>
+      <div>
+        <div class="quote">“Cada cliente no seu celular, sem misturar conta.”</div>
+        <h3>Entregue acesso ao cliente sem entregar a sua operação.</h3>
+        <p>Libere cada celular para quem precisa, escolha o que a pessoa pode fazer e até quando. Para quem só precisa ver, mande um link da tela que vale de 1 hora a 7 dias.</p>
+        <ul class="checklist">
+          <li>Até 10 pessoas por celular, cada uma com a própria permissão</li>
+          <li>Link de tela de 1 hora a 7 dias para o cliente acompanhar</li>
+          <li>Histórico registra cada ação da equipe</li>
+          <li>Transferir aparelho para outra conta quando o contrato muda</li>
+        </ul>
+        <a class="btn btn-red" href="#precos">Calcular para a minha agência</a>
+      </div>
+      <div class="protect">
+        <div class="protect-head"><b>Acessos</b></div>
+        <div class="sub">Permissão e prazo por pessoa</div>
+        <div class="chips"><span class="txt">Cliente A · só ver · 7 dias</span><span class="txt">Equipe · operar · sem prazo</span><span class="txt">Link da tela · 24 h</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab-panel="paises" hidden>
+      <div>
+        <div class="quote">“A live vende lá fora enquanto você dorme aqui.”</div>
+        <h3>30 países no mesmo painel, cada um no seu fuso.</h3>
+        <p>Troque idioma, fuso, GPS e chip entre 30 países e venda em português, inglês e espanhol sem trocar de aparelho. O IP muda com um proxy do país, vendido à parte.</p>
+        <ul class="checklist">
+          <li>Brasil, Espanha, Filipinas, Colômbia e mais 26 países</li>
+          <li>IP de São Paulo incluído, ou o seu proxy (SOCKS5 ou HTTP)</li>
+          <li>Lives rodando no horário de cada mercado</li>
+          <li>Um painel só para acompanhar todos os países</li>
+        </ul>
+        <a class="btn btn-red" href="#central">Ver as lives em 4 países</a>
+      </div>
+      <div class="protect">
+        <div class="protect-head"><b>Países da operação</b></div>
+        <div class="sub">Idioma, fuso, GPS e chip, onde existir</div>
+        <div class="chips"><span>BR</span><span>ES</span><span>PH</span><span>CO</span><span>US</span><span>MX</span><span>PT</span><span>GB</span><span>JP</span><span>+21</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= fábrica de contas ================= -->
+  <section class="block" id="fabrica" aria-label="Fábrica de contas">
+    <div class="farm">
+      <figure class="farm-media">
+        <img src="img/965522d15c.webp" alt="Mascote da Black Live Mobile, de máscara preta de rato e moletom preto, trabalhando numa fazenda de celulares: prateleiras com dezenas de aparelhos ligados ao mesmo tempo, cada um com uma conta diferente na tela, enquanto ele comanda dois celulares nas mãos" loading="lazy" />
+        <span class="farm-badge"><i></i>Dezenas de contas · um painel só</span>
+        <div class="farm-accounts" aria-hidden="true">
+          <span><i class="warm"></i>Conta 01 · BR · aquecendo</span>
+          <span><i class="on"></i>Conta 02 · BR · proxy próprio</span>
+          <span><i class="ready"></i>Conta 03 · ES · pronta</span>
+          <span><i class="on"></i>Cliente A · 6 contas</span>
+        </div>
+      </figure>
+      <div class="farm-body">
+        <div class="farm-intro">
+          <span class="kicker">Fábrica de contas · farm</span>
+          <h2>A fazenda de celulares, <span class="hl">sem a prateleira de celulares.</span></h2>
+          <p>Você conhece a imagem: dezenas de aparelhos ligados na parede, cabo para todo lado, conta misturada com conta. Aqui, cada conta ganha o seu próprio celular Android na nuvem — ligado 24 horas, comandado do seu celular ou do computador, sem comprar aparelho, sem esquentar a sala e sem depender do seu PC ligado.</p>
+          <div class="farm-ctas">
+            <a class="btn btn-red" href="#precos">Calcular o custo por conta</a>
+            <a class="btn btn-ghost" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Testar 2 dias por US$ 5,49</a>
           </div>
-          <p class="mphone__nav"><span>Celulares</span><span>Nuvem</span><span>Automação</span><span>Alertas</span></p>
+        </div>
+        <div class="farm-points">
+          <ul class="checklist">
+            <li>Um celular por conta: sessão, apps e rotina isolados em cada aparelho</li>
+            <li>IP e identidade separados por celular: proxy próprio (SOCKS5 ou HTTP), modelo de aparelho, idioma, fuso e GPS entre 30 países</li>
+            <li>Aquecimento com rotina: automações com tarefas e horários, e o mesmo passo repetido em até 16 aparelhos no controle de grupo</li>
+            <li>Organização por conta ou cliente: grupos, nome, código e observação em cada celular, com pesquisa em lote</li>
+            <li>Backup e clone para guardar a conta pronta, e transferência de aparelho quando ela muda de dono</li>
+          </ul>
+          <p class="farm-note">Nenhum aparelho, país ou IP garante que uma conta será aprovada ou mantida por uma plataforma. Siga as regras de cada plataforma, inclusive as de criação, uso e transferência de contas.</p>
         </div>
       </div>
-      <div class="mphone mphone--static">
-        <div class="mphone__in">
-          <p class="mphone__top">Ofertas 24h<span class="mphone__acc">BLM-38207</span></p>
-          <p class="mphone__tabs"><span>Tela</span><b>Proteções</b><span>Vídeo</span></p>
-          <div class="mphone__card"><b>Proteções da LIVE</b><small>Acompanhando a LIVE</small><span class="mphone__btn">Proteções configuradas</span></div>
-          <div class="mphone__card mphone__card--row"><small>Encerrar por violação</small><span class="sw on"></span></div>
-          <div class="mphone__card mphone__card--row"><small>Aviso de verificação</small><span class="sw on"></span></div>
-          <div class="mphone__card mphone__card--row"><small>Tela preta após 30 s</small><span class="sw"></span></div>
-        </div>
+      <div class="farm-flow">
+        <div><span class="n">01</span><b>Crie no aparelho dela</b><span>Cada conta nasce e vive no seu próprio celular, sem dividir sessão com as vizinhas.</span></div>
+        <div><span class="n">02</span><b>Aqueça com rotina</b><span>Tarefas e horários rodam sozinhos, e o controle de grupo repete o passo em até 16.</span></div>
+        <div><span class="n">03</span><b>Organize por cliente</b><span>Grupos, nome e observação em cada celular: você sabe de quem é cada conta.</span></div>
+        <div><span class="n">04</span><b>Entregue sem retrabalho</b><span>Backup, clone e transferência de aparelho para a conta mudar de dono pronta.</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PREÇOS -->
-<section class="block block--alt" id="precos" aria-labelledby="precos-titulo">
-  <div class="wrap">
-    <div class="head head--center">
-      <p class="countdown" data-countdown hidden><span class="bf">Black Friday</span>termina em <b data-cd-d>0</b> dia <b data-cd-h>00</b> h <b data-cd-m>00</b> min</p>
-      <h2 id="precos-titulo">O celular é o mesmo. Você só escolhe por quanto tempo.</h2>
+  <section class="block" id="precos" aria-label="Preços">
+    <div class="sec-head">
+      <span class="kicker">Preço fechado</span>
+      <h2>O celular fica ligado o mês inteiro e o preço não muda.</h2>
+    </div>
+    <div class="minutes">
+      <div class="big">43.200</div>
+      <p>minutos tem um mês inteiro com o celular ligado. <b style="color:var(--text)">Nenhum deles aparece na sua fatura.</b></p>
+    </div>
+    <div class="versus">
+      <div class="bcard">
+        <span class="kicker" style="color:var(--faint)">Cobrança por uso</span>
+        <h3>O modelo que muita ferramenta usa</h3>
+        <ul class="checklist x" style="margin-top:18px">
+          <li>O valor da fatura só aparece no fim do mês</li>
+          <li>Cada minuto ligado vira cobrança</li>
+          <li>Rede e proxy, muitas vezes, cobrados por fora</li>
+          <li>Perfil ou aparelho pago separado</li>
+        </ul>
+      </div>
+      <div class="bcard hot">
+        <span class="kicker">Black Live Mobile</span>
+        <h3>Um preço por celular, com tudo incluído.</h3>
+        <ul class="checklist" style="margin-top:18px">
+          <li>Cancelamento pelo próprio painel, sem fidelidade</li>
+          <li>Ligado 24 horas, sem contador de minutos</li>
+          <li>Proteções da LIVE, automações e 212 apps</li>
+          <li>20 GB de HD virtual, backup e clone</li>
+          <li>IP de São Paulo incluído, ou o seu proxy se preferir</li>
+          <li>Equipe, grupos, controle de grupo e lotes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec-head" style="margin-top:56px">
+      <h2>O celular é o mesmo. Você só escolhe por quanto tempo.</h2>
       <p>O preço é por celular, e quanto mais longo o plano, menor a mensalidade.</p>
     </div>
-    <div class="trial">
-      <p class="trial__price"><b>US$ 5,49</b><small>teste de 2 dias</small></p>
-      <div class="trial__txt">
-        <h3>Veja funcionando antes de assinar</h3>
-        <ul class="checks checks--inline">
-          <li><svg><use href="#i-check"/></svg>Todas as ferramentas abertas</li>
-          <li><svg><use href="#i-check"/></svg>Cobrança única que não renova, uma por conta</li>
-          <li><svg><use href="#i-check"/></svg>1 celular durante 2 dias</li>
-          <li><svg><use href="#i-check"/></svg>Ao assinar, o mesmo celular continua seu</li>
-        </ul>
-      </div>
-      <a class="btn btn--pink btn--lg" href="#" data-action="purchase" data-plan="teste">Começar o teste de 2 dias</a>
-    </div>
     <div class="plans">
-      <article class="plan plan--best">
-        <span class="plan__flag">Menor preço por mês</span>
-        <h3>Anual</h3>
-        <p class="plan__off" data-promo><b>40% OFF</b><span class="bf bf--line">Black Friday</span></p>
-        <p class="plan__price"><b>US$ 29,99</b><span>por celular / mês</span></p>
-        <p class="plan__save">São <b>US$ 240 a menos por ano</b> em cada celular, comparado ao Mensal.</p>
-        <p class="plan__note">US$ 359,88 cobrados uma vez por ano.</p>
-        <a class="btn btn--pink btn--lg btn--block" href="#" data-action="purchase" data-plan="anual"><span data-promo>Pegar os 40% OFF · </span>Assinar o Anual</a>
-      </article>
-      <article class="plan">
-        <h3>90 dias</h3>
-        <p class="plan__price"><b>US$ 39,99</b><span>por celular / mês</span></p>
-        <p><span class="save">Economize 20%</span></p>
-        <p class="plan__note">US$ 119,98 cobrados a cada 90 dias.</p>
-        <a class="btn btn--light btn--lg btn--block" href="#" data-action="purchase" data-plan="trimestral">Assinar 90 dias</a>
-      </article>
-      <article class="plan">
-        <h3>Mensal</h3>
-        <p class="plan__price"><b>US$ 49,99</b><span>por celular / mês</span></p>
-        <p class="plan__note">US$ 49,99 cobrados a cada mês. Dá para cancelar quando quiser.</p>
-        <a class="btn btn--light btn--lg btn--block" href="#" data-action="purchase" data-plan="mensal">Assinar o Mensal</a>
-      </article>
-    </div>
-    <div class="incl">
-      <h3>O que cada celular já traz</h3>
-      <ul class="checks checks--2col">
-        <li><svg><use href="#i-check"/></svg>Proteções da LIVE e vídeo na câmera</li>
-        <li><svg><use href="#i-check"/></svg>IP de São Paulo incluído e proxy próprio liberado</li>
-        <li><svg><use href="#i-check"/></svg>Android na nuvem ligado 24 horas</li>
-        <li><svg><use href="#i-check"/></svg>Automações prontas e 212 apps</li>
-        <li><svg><use href="#i-check"/></svg>Equipe, grupos, controle de grupo e lotes</li>
-        <li><svg><use href="#i-check"/></svg>Tela em tempo real no computador e no celular</li>
-        <li><svg><use href="#i-check"/></svg>Região de 30 países à escolha</li>
-        <li><svg><use href="#i-check"/></svg>20 GB de HD virtual, backup e clone</li>
-      </ul>
-      <p class="note note--left">Cobrados à parte, só se você quiser: proxy de outro país e mais espaço no HD virtual.</p>
-    </div>
-    <ul class="terms">
-      <li>Cancelamento a qualquer hora pelo painel</li>
-      <li>7 dias para desistir e receber o dinheiro de volta</li>
-      <li>Cobrança em dólar pela Stripe</li>
-      <li>Renova sozinho no fim de cada período</li>
-    </ul>
-  </div>
-</section>
-
-<!-- PAGAMENTO -->
-<section class="block" id="pagamento" aria-labelledby="pagamento-titulo">
-  <div class="wrap split split--center">
-    <div class="split__text">
-      <p class="eyebrow">Pagamento</p>
-      <h2 id="pagamento-titulo">Pague com Pix, cartão ou carteira digital. O preço fica em dólar.</h2>
-      <ul class="feats">
-        <li><span class="fico fico--1"><svg><use href="#i-wallet"/></svg></span><p><b>Pix, cartão, Apple Pay e Google Pay</b>Você escolhe na hora do pagamento, no computador ou no celular.</p></li>
-        <li><span class="fico fico--4"><svg><use href="#i-shield"/></svg></span><p><b>Pagamento seguro pela Stripe</b>Os dados do seu cartão ficam com a Stripe, e a Black Live Mobile nunca tem acesso a eles.</p></li>
-        <li><span class="fico fico--3"><svg><use href="#i-cart"/></svg></span><p><b>Um saldo para tudo no painel</b>Use em celulares, renovações, proxy de outro país e espaço extra no HD virtual.</p></li>
-        <li><span class="fico fico--2"><svg><use href="#i-refresh"/></svg></span><p><b>Cotação do dia, sem taxa de conversão</b>Quando o meio cobra em reais, como o Pix, o valor exato aparece antes de você confirmar.</p></li>
-      </ul>
-    </div>
-    <figure class="browser" aria-label="A tela de recarga do app">
-      <div class="browser__bar"><i></i><i></i><i></i><span><svg><use href="#i-lock"/></svg>app.blacklivemobile.com</span></div>
-      <div class="browser__body">
-        <h3>Recarga da conta</h3>
-        <p class="small">Adicione saldo em dólar (US$) e use para comprar e renovar celulares, IPs e espaço.</p>
-        <div class="bal"><small>Saldo disponível</small><b>US$ 82,40</b></div>
-        <p class="step"><span>1</span>Quanto você quer adicionar (US$)</p>
-        <div class="amounts"><span>US$ 25,00</span><span>US$ 75,00</span><span class="is-on">US$ 200,00</span><span>US$ 400,00</span><span>US$ 800,00</span></div>
-        <p class="step"><span>2</span>Meio de pagamento</p>
-        <div class="methods">
-          <span><i class="m m--1"><svg><use href="#i-grid"/></svg></i><b>Pix</b><small>BRL · no seu país</small></span>
-          <span class="is-on"><i class="m m--2"><svg><use href="#i-card"/></svg></i><b>Cartão</b><small>USD</small></span>
-          <span><i class="m m--3"><svg><use href="#i-phone"/></svg></i><b>Apple Pay</b><small>USD</small></span>
-          <span><i class="m m--4"><svg><use href="#i-phone"/></svg></i><b>Google Pay</b><small>USD</small></span>
-        </div>
-        <p class="step"><span>3</span>Confira e pague</p>
-        <div class="sum"><p>Você recebe de saldo<b>US$ 200,00</b></p><p>Você paga<b>US$ 200,00</b></p></div>
-        <span class="paybtn"><svg><use href="#i-shield"/></svg>Pagar US$ 200,00</span>
+      <div class="plan">
+        <h3>Teste de 2 dias</h3>
+        <div class="price">US$ 5,49 <small>uma vez</small></div>
+        <p>Veja funcionando antes de assinar: 1 celular por 2 dias, todas as ferramentas abertas, cobrança única que não renova. Ao assinar, o mesmo celular continua seu.</p>
+        <a class="btn btn-ghost" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Começar o teste</a>
       </div>
-      <figcaption>Assim o cliente vê a tela de recarga no app.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- DÚVIDAS -->
-<section class="block block--tight faq" id="duvidas" aria-labelledby="duvidas-titulo">
-  <div class="wrap wrap--narrow">
-    <div class="head head--center">
-      <p class="eyebrow">Dúvidas</p>
-      <h2 id="duvidas-titulo">O que perguntam antes de assinar</h2>
+      <div class="plan hot">
+        <span class="badge">Menor preço por mês · 40% OFF</span>
+        <h3>Anual</h3>
+        <div class="price">US$ 29,99 <small>por celular / mês</small></div>
+        <div class="off">São US$ 240 a menos por ano em cada celular</div>
+        <p>US$ 359,88 cobrados uma vez por ano. O mesmo celular, ligado 24 horas, com tudo incluído.</p>
+        <a class="btn btn-red" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Assinar o Anual</a>
+      </div>
+      <div class="plan">
+        <h3>90 dias</h3>
+        <div class="price">US$ 39,99 <small>por celular / mês</small></div>
+        <div class="off">Economize 20%</div>
+        <p>US$ 119,98 cobrados a cada 90 dias.</p>
+        <a class="btn btn-ghost" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Assinar 90 dias</a>
+      </div>
+      <div class="plan">
+        <h3>Mensal</h3>
+        <div class="price">US$ 49,99 <small>por celular / mês</small></div>
+        <p>US$ 49,99 cobrados a cada mês. Dá para cancelar quando quiser, pelo próprio painel.</p>
+        <a class="btn btn-ghost" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Assinar o Mensal</a>
+      </div>
     </div>
-    <div class="acc">
+
+    <div class="calc">
+      <div>
+        <h3>Quantos celulares a sua operação usa?</h3>
+        <p>Arraste e veja o preço fechado da sua operação — sem contador de minutos, sem surpresa no fim do mês.</p>
+        <label for="calcRange">Celulares na nuvem <output id="calcCount">6 celulares</output></label>
+        <input type="range" id="calcRange" min="1" max="30" value="6" step="1" />
+        <div class="calc-plans" role="group" aria-label="Plano da calculadora">
+          <button type="button" data-price="29.99" data-label="no plano anual" aria-pressed="true">Anual · US$ 29,99</button>
+          <button type="button" data-price="39.99" data-label="no plano de 90 dias" aria-pressed="false">90 dias · US$ 39,99</button>
+          <button type="button" data-price="49.99" data-label="no mensal" aria-pressed="false">Mensal · US$ 49,99</button>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="lbl">Sua operação sai por</div>
+        <div class="val" id="calcValue">US$ 179,94/mês</div>
+        <div class="save" id="calcSave"></div>
+      </div>
+    </div>
+
+    <div class="included">
+      <ul class="checklist">
+        <li>Proteções da LIVE e vídeo na câmera</li>
+        <li>IP de São Paulo incluído e proxy próprio liberado</li>
+        <li>Android na nuvem ligado 24 horas</li>
+        <li>Automações prontas e 212 apps</li>
+      </ul>
+      <ul class="checklist">
+        <li>Equipe, grupos, controle de grupo e lotes</li>
+        <li>Tela em tempo real no computador e no celular</li>
+        <li>Região de 30 países à escolha</li>
+        <li>20 GB de HD virtual, backup e clone</li>
+      </ul>
+    </div>
+    <p class="apps-note" style="text-align:left">Cobrados à parte, só se você quiser: proxy de outro país e mais espaço no HD virtual. Cancelamento a qualquer hora pelo painel · 7 dias para desistir e receber o dinheiro de volta · Cobrança em dólar pela Stripe.</p>
+  </section>
+
+  <section class="block" aria-label="Pagamento">
+    <div class="sec-head">
+      <span class="kicker">Pagamento</span>
+      <h2>Pague com Pix, cartão ou carteira digital. O preço fica em dólar.</h2>
+    </div>
+    <div class="pay">
+      <div class="bcard"><h3 style="margin-top:0">Pix, cartão, Apple Pay e Google Pay</h3><p>Você escolhe na hora do pagamento, no computador ou no celular.</p></div>
+      <div class="bcard"><h3 style="margin-top:0">Pagamento seguro pela Stripe</h3><p>Os dados do seu cartão ficam com a Stripe, e a Black Live Mobile nunca tem acesso a eles.</p></div>
+      <div class="bcard"><h3 style="margin-top:0">Um saldo para tudo no painel</h3><p>Use em celulares, renovações, proxy de outro país e espaço extra no HD virtual.</p></div>
+      <div class="bcard"><h3 style="margin-top:0">Cotação do dia, sem taxa de conversão</h3><p>Quando o meio cobra em reais, como o Pix, o valor exato aparece antes de você confirmar.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="trocar" aria-label="Trocar de ferramenta">
+    <div class="switch-grid">
+      <div>
+        <span class="kicker">Vindo de outra ferramenta?</span>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:880;font-stretch:113%;line-height:1.08;margin:12px 0 14px">Já paga outro celular na nuvem? Coloque as duas contas lado a lado.</h2>
+        <p style="color:var(--muted);line-height:1.62;margin:0 0 24px">Antes de trocar, compare o que você paga hoje com o que recebe. Faça o teste de 2 dias, instale os seus apps e compare a forma de cobrança, se o celular fica ligado e o que vem incluído.</p>
+        <div style="display:flex;gap:11px;flex-wrap:wrap">
+          <a class="btn btn-red" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Fazer o teste de 2 dias</a>
+          <a class="btn btn-ghost" href="#precos">Comparar os preços</a>
+        </div>
+      </div>
+      <div class="compare">
+        <div><i>1</i><span><b>Seus apps</b><span>Os aplicativos que você usa abrem e ficam abertos?</span></span></div>
+        <div><i>2</i><span><b>Forma de cobrança</b><span>Cobra por minuto, por perfil e por rede, ou um valor único por celular?</span></span></div>
+        <div><i>3</i><span><b>Saída</b><span>Dá para cancelar pelo painel, sem multa nem fidelidade?</span></span></div>
+        <div><i>4</i><span><b>Ligado sozinho</b><span>O celular segue ligado quando o seu computador desliga?</span></span></div>
+        <div><i>5</i><span><b>Atendimento</b><span>Alguém responde em português quando você precisa?</span></span></div>
+        <div><i>6</i><span><b>O que já vem</b><span>IP, HD virtual, equipe e automação estão no preço ou são extras?</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="duvidas" aria-label="Dúvidas frequentes">
+    <div class="sec-head">
+      <span class="kicker">Dúvidas</span>
+      <h2>O que perguntam antes de assinar</h2>
+    </div>
+    <div class="faq">
       <details><summary>Como funciona um celular na nuvem?</summary><p>É um Android de verdade que roda num servidor e fica ligado 24 horas. Você vê a tela e comanda pelo navegador ou pelo app, de onde estiver.</p></details>
       <details><summary>O meu computador precisa ficar ligado?</summary><p>Não. O celular segue ligado no servidor, então você pode fechar o app e desligar o computador.</p></details>
       <details><summary>A cobrança é por minuto de uso?</summary><p>Não. O preço é fechado por celular durante o período do plano, e o aparelho fica ligado o mês todo.</p></details>
@@ -740,121 +1384,247 @@
       <details><summary>Quanto tempo leva para o celular ficar pronto?</summary><p>Em geral, poucos minutos depois do pagamento ele já aparece pronto no painel.</p></details>
       <details><summary>Qual a diferença para um emulador?</summary><p>O emulador depende do seu computador e para quando ele desliga. O celular na nuvem fica no servidor e mantém os apps abertos mesmo com o seu computador desligado.</p></details>
       <details><summary>Que aplicativos rodam nele?</summary><p>Qualquer app que roda num Android comum. Destes, 212 instalam com um toque, entre eles TikTok, TikTok Shop, Shopee, Mercado Livre, Instagram, WhatsApp e Kwai.</p></details>
-      <details><summary>Como faço LIVE no TikTok Shop com vídeo na câmera?</summary><p>Envie o vídeo para o HD virtual do celular, selecione esse vídeo como câmera e abra a LIVE pelo app. O guia “LIVE com vídeo na câmera, passo a passo” mostra cada tela.</p></details>
-      <details><summary>As plataformas permitem LIVE com vídeo na câmera?</summary><p>Depende das regras de cada plataforma e da situação da sua conta. A ferramenta permite, mas leia as regras de LIVE antes de transmitir.</p></details>
-      <details><summary>Para que serve a Central da LIVE?</summary><p>É um adicional opcional para TikTok Shop, cobrado por celular. Ele responde o chat com IA, fixa o produto, avisa cada venda e encerra a LIVE no horário que você marcar.</p></details>
+      <details><summary>Como faço LIVE no TikTok Shop com vídeo na câmera?</summary><p>Envie o vídeo para o HD virtual do celular, selecione esse vídeo como câmera e abra a LIVE pelo app.</p></details>
       <details><summary>Dá para comandar vários celulares de uma vez?</summary><p>Sim. No controle de grupo, o que você faz em um celular se repete em até 16, e operações e automações também rodam em lote.</p></details>
       <details><summary>A minha equipe ou o meu cliente podem acessar?</summary><p>Sim. Cada celular aceita até 10 pessoas, cada uma com a própria permissão, e o histórico mostra o que cada uma fez. Para quem só precisa ver, mande um link da tela que vale de 1 hora a 7 dias.</p></details>
-      <details><summary>Consigo deixar o celular configurado como de outro país?</summary><p>Sim. Dá para trocar idioma, fuso, GPS e, quando disponível, o chip, entre 30 países. O IP só muda com um proxy do país, vendido à parte. Nenhum país ou IP garante que uma conta será aprovada.</p></details>
+      <details><summary>Consigo deixar o celular como de outro país?</summary><p>Sim. Dá para trocar idioma, fuso, GPS e, quando disponível, o chip, entre 30 países. O IP só muda com um proxy do país, vendido à parte.</p></details>
       <details><summary>Consigo usar pelo iPhone?</summary><p>Sim. O painel abre no iPhone, no Android e no computador, tanto pelo app quanto pelo navegador.</p></details>
-      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Com Pix, cartão, Apple Pay ou Google Pay, e o preço é em dólar. Quando o meio cobra em reais, vale a cotação do dia. Também dá para pagar com saldo pré-pago.</p></details>
-      <details><summary>Uso outra ferramenta hoje. Como faço a troca?</summary><p>Faça o teste de 2 dias, instale os seus apps e compare a forma de cobrança, se o celular fica ligado e o que vem incluído. Se quiser ajuda, mande um e-mail para a gente.</p></details>
+      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Pix, cartão, Apple Pay ou Google Pay, e o preço é em dólar. Quando o meio cobra em reais, vale a cotação do dia. Também dá para pagar com saldo pré-pago.</p></details>
       <details><summary>E se eu quiser cancelar?</summary><p>Você cancela a qualquer hora, pelo painel. Não existe fidelidade, e nos primeiros 7 dias você pode desistir e receber o dinheiro de volta.</p></details>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- GUIAS -->
-<section class="block block--tight" id="guias" aria-labelledby="guias-titulo">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Guias</p>
-      <h2 id="guias-titulo">Guias do celular na nuvem</h2>
-      <p>Textos curtos com passo a passo, preços e as regras do TikTok.</p>
+  <section class="cta" id="comecar">
+    <div>
+      <h2>Sua próxima live pode estar vendendo <span class="hl">enquanto você dorme</span>.</h2>
+      <p>Teste por 2 dias por US$ 5,49, com todas as ferramentas abertas. Se assinar, o mesmo celular continua seu — nada para configurar de novo.</p>
     </div>
-    <ul class="gcards">
-      <li><a href="live-24-horas-tiktok-shop/"><b>LIVE 24 horas no TikTok Shop</b><span>A LIVE rodando a noite toda com o PC desligado.</span></a></li>
-      <li><a href="live-gravada-tiktok-shop/"><b>LIVE com vídeo na câmera, passo a passo</b><span>Do upload do vídeo ao início da LIVE, com as proteções.</span></a></li>
-      <li><a href="o-que-e-celular-na-nuvem/"><b>O que é celular na nuvem</b><span>Funcionamento, usos e preço, em poucas linhas.</span></a></li>
-      <li><a href="celular-na-nuvem-ou-emulador/"><b>Celular na nuvem ou emulador</b><span>As diferenças, ponto por ponto.</span></a></li>
-      <li><a href="quanto-custa-celular-na-nuvem/"><b>Quanto custa um celular na nuvem</b><span>Como a cobrança funciona e o que entra no valor.</span></a></li>
-      <li><a href="como-escolher-celular-na-nuvem/"><b>Como escolher um celular na nuvem</b><span>Oito perguntas para fazer antes de contratar.</span></a></li>
-      <li><a href="regras-live-tiktok-shop/"><b>Regras da LIVE no TikTok Shop</b><span>Os cuidados que mais pesam na conta e como se proteger.</span></a></li>
-      <li><a href="celular-virtual-para-tiktok/"><b>Celular virtual para TikTok</b><span>Para que serve no TikTok e no TikTok Shop.</span></a></li>
-      <li class="gcards__all"><a href="guias/"><b>Todos os guias</b><span>Todos os textos, separados por assunto.</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- FINAL -->
-<section class="final" aria-labelledby="final-titulo">
-  <div class="wrap">
-    <div class="final__card">
-      <img class="final__rato" src="assets/rato.jpg" alt="" onerror="this.remove()">
-      <h2 id="final-titulo">Em poucos minutos o seu primeiro celular na nuvem está no ar.</h2>
-      <p>São 2 dias por US$ 5,49. Se assinar depois, o celular continua o mesmo.</p>
-      <div class="btns btns--center">
-        <a class="btn btn--pink btn--lg" href="#" data-action="purchase">Começar meu teste de 2 dias</a>
-        <a class="btn btn--ghost btn--lg" href="#precos">Comparar os planos</a>
-      </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="https://black-live-mobile-app.blacklive.workers.dev/checkout">Quero testar 2 dias por US$ 5,49</a>
+      <a class="btn btn-outline" href="#precos">Ver os planos</a>
     </div>
-  </div>
-</section>
+  </section>
 
-</main>
+  <footer>
+    <span>BLACK LIVE MOBILE</span>
+    <span>Celular Android na nuvem para LIVE e automação.</span>
+    <div class="spacer"></div>
+    <span>30 países · 212 apps · ligado 24 horas</span>
+    <a href="https://black-live-mobile-app.blacklive.workers.dev/login">Já tenho conta: entrar</a>
+  </footer>
+</div>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot__brand">
-        <a class="logo" href="./" aria-label="Black Live Mobile">
-          <img class="logo__img" src="assets/rato-icon.png?v=19" alt="" width="44" height="44" onerror="this.remove()">
-          <span class="wm" aria-hidden="true"><span>BLACK</span><span class="wm__box">LIVE</span><span>MOBILE</span></span>
-        </a>
-        <p>Celulares Android na nuvem, ligados 24 horas e reunidos num painel só. Para lojas, agências, criadores, lives e quem vende em outros países.</p>
-        <p class="foot__h">Redes sociais</p>
-        <ul>
-          <li><a href="#" data-social="youtube">YouTube</a></li>
-          <li><a href="#" data-social="facebook">Facebook</a></li>
-          <li><a href="#" data-social="instagram">Instagram</a></li>
-          <li><a href="#" data-social="tiktok">TikTok</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot__h">Produto</p>
-        <ul>
-          <li><a href="#para-quem">Para quem é</a></li>
-          <li><a href="#painel">O painel</a></li>
-          <li><a href="#precos">Preços</a></li>
-          <li><a href="#app">App</a></li>
-          <li><a href="live-gravada-tiktok-shop/">Lives com vídeo na câmera</a></li>
-          <li><a href="cloud/">Para agências e equipes</a></li>
-        </ul>
-        <p class="foot__h">Guias</p>
-        <ul>
-          <li><a href="o-que-e-celular-na-nuvem/">O que é celular na nuvem</a></li>
-          <li><a href="live-gravada-tiktok-shop/">Como fazer LIVE com vídeo na câmera no TikTok Shop</a></li>
-          <li><a href="live-24-horas-tiktok-shop/">LIVE 24 horas no TikTok Shop</a></li>
-          <li><a href="celular-na-nuvem-ou-emulador/">Celular na nuvem ou emulador</a></li>
-          <li><a href="celular-virtual-para-tiktok/">Celular virtual para TikTok</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot__h">Conta</p>
-        <ul>
-          <li><a href="#" data-action="login">Entrar</a></li>
-          <li><a href="#" data-action="purchase">Assinar</a></li>
-          <li><a href="#" data-action="delete-account">Excluir conta</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="foot__h">Contato</p>
-        <ul>
-          <li><a href="mailto:[preencher]">[preencher e-mail]</a></li>
-          <li><a href="sobre/">Sobre a Black Live Mobile</a></li>
-          <li><a href="privacidade/">Privacidade</a></li>
-          <li><a href="termos/">Termos de uso</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot__legal">
-      <p>© <span data-year>2026</span> Black Live Mobile, um serviço de [preencher razão social]. As marcas citadas pertencem aos seus donos.</p>
-      <p>Black Live Mobile · [preencher razão social] · CNPJ [preencher]</p>
-    </div>
-  </div>
-</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btnDark = document.getElementById('btnDark');
+  var btnLight = document.getElementById('btnLight');
+  var metaTheme = document.getElementById('metaTheme');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script src="js/config.js?v=22"></script>
-<script src="js/main.js?v=19"></script>
+  function setTheme(theme, scrollTop) {
+    root.setAttribute('data-theme', theme);
+    btnDark.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    btnLight.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#070708' : '#f2f2f6');
+    if (scrollTop) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  btnDark.addEventListener('click', function () { setTheme('dark', false); });
+  btnLight.addEventListener('click', function () { setTheme('light', false); });
+  document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-set-theme'), true); });
+  });
+
+  /* relógio ao vivo */
+  function tickClock() {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    document.querySelectorAll('[data-clock]').forEach(function (el) { el.textContent = hh + ':' + mm; });
+  }
+  tickClock();
+  setInterval(tickClock, 20000);
+
+  /* espectadores subindo */
+  var viewerEls = document.querySelectorAll('[data-viewers]');
+  if (!reduced) {
+    setInterval(function () {
+      viewerEls.forEach(function (el) {
+        var v = parseInt(el.getAttribute('data-viewers'), 10) + Math.floor(Math.random() * 9) + 1;
+        el.setAttribute('data-viewers', v);
+        el.textContent = v.toLocaleString('pt-BR');
+      });
+    }, 2800);
+  }
+
+  /* toast de vendas */
+  var toast = document.getElementById('toast');
+  var toastTitle = document.getElementById('toastTitle');
+  var toastSub = document.getElementById('toastSub');
+  var messages = [
+    ['Pedido pago na Shopee', 'Live das Filipinas · há 1 min'],
+    ['Venda confirmada no TikTok Shop', 'Live do Brasil · agora'],
+    ['Lives em 4 países agora', 'Espanha · Filipinas · Brasil · Colômbia'],
+    ['Novo pedido na live da Espanha', 'TikTok Shop · agora']
+  ];
+  var toastTimer = null;
+  var msgIndex = 0;
+  function showToast(title, sub, holdMs) {
+    toastTitle.textContent = title;
+    toastSub.textContent = sub;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, holdMs || 4200);
+  }
+  if (!reduced) {
+    setTimeout(function cycle() {
+      var m = messages[msgIndex % messages.length];
+      msgIndex++;
+      showToast(m[0], m[1], 4200);
+      setTimeout(cycle, 7600);
+    }, 1400);
+  }
+
+  /* pesquisa filtra os cards */
+  var searchInput = document.getElementById('searchInput');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var emptyState = document.getElementById('emptyState');
+  function normalize(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  searchInput.addEventListener('input', function () {
+    var q = normalize(searchInput.value.trim());
+    var visible = 0;
+    cards.forEach(function (card) {
+      var match = !q || normalize(card.getAttribute('data-search')).indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    emptyState.classList.toggle('show', visible === 0);
+  });
+
+  /* seleção em lote */
+  var batchBtn = document.getElementById('batchBtn');
+  var operationBtn = document.getElementById('operationBtn');
+  function selectedCount() { return document.querySelectorAll('.card.selected').length; }
+  function refreshOperation() {
+    var n = selectedCount();
+    operationBtn.textContent = n > 0 ? 'Operação em lote (' + n + ')' : 'Operação em lote';
+  }
+  batchBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('selecting');
+    batchBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!on) {
+      cards.forEach(function (c) {
+        c.classList.remove('selected');
+        c.querySelector('.check-btn').setAttribute('aria-pressed', 'false');
+      });
+      refreshOperation();
+    } else {
+      showToast('Selecione os celulares', 'Toque no círculo de cada live para montar o lote.', 3600);
+    }
+  });
+  cards.forEach(function (card) {
+    var check = card.querySelector('.check-btn');
+    check.addEventListener('click', function () {
+      var sel = card.classList.toggle('selected');
+      check.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      refreshOperation();
+    });
+    var bag = card.querySelector('.bag-btn');
+    bag.addEventListener('click', function () {
+      var added = bag.classList.toggle('added');
+      var name = card.querySelector('.p-name').textContent;
+      showToast(added ? name + ' na sacola' : name + ' removido da sacola',
+                added ? 'O cliente da live acabou de adicionar.' : 'Item retirado da sacola da live.', 3200);
+    });
+  });
+  operationBtn.addEventListener('click', function () {
+    var n = selectedCount();
+    if (n === 0) {
+      if (!document.body.classList.contains('selecting')) batchBtn.click();
+      else showToast('Nenhum celular selecionado', 'Selecione ao menos uma live para operar em lote.', 3600);
+    } else {
+      showToast(n + (n === 1 ? ' celular pronto' : ' celulares prontos') + ' para operação',
+                'Comando em lote aplicado às lives selecionadas.', 4200);
+    }
+  });
+
+  /* controle de grupo */
+  var groupBtn = document.getElementById('groupBtn');
+  groupBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('show-groups');
+    groupBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) showToast('Grupos visíveis', 'Grupo A: Brasil e Filipinas · Grupo B: Espanha.', 3600);
+  });
+
+
+  /* abas para quem é */
+  var tabBtns = document.querySelectorAll('.tabs button[data-tab]');
+  var tabPanels = document.querySelectorAll('[data-tab-panel]');
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabBtns.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+      tabPanels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-tab-panel') !== btn.getAttribute('data-tab');
+      });
+    });
+  });
+
+  /* proteções da LIVE */
+  var savedTag = document.getElementById('savedTag');
+  var savedTimer = null;
+  document.querySelectorAll('.toggle-row').forEach(function (row) {
+    row.addEventListener('click', function () {
+      var on = row.getAttribute('aria-checked') !== 'true';
+      row.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (savedTag) {
+        savedTag.classList.add('show');
+        clearTimeout(savedTimer);
+        savedTimer = setTimeout(function () { savedTag.classList.remove('show'); }, 2200);
+      }
+    });
+  });
+
+  /* calculadora de planos */
+  var calcRange = document.getElementById('calcRange');
+  var calcCount = document.getElementById('calcCount');
+  var calcValue = document.getElementById('calcValue');
+  var calcSave = document.getElementById('calcSave');
+  var calcPlanBtns = document.querySelectorAll('.calc-plans button');
+  var calcPrice = 29.99, calcLabel = 'no plano anual';
+  function fmtUSD(v) {
+    return 'US$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function refreshCalc() {
+    if (!calcRange) return;
+    var n = parseInt(calcRange.value, 10);
+    calcCount.textContent = n + (n === 1 ? ' celular' : ' celulares');
+    calcValue.textContent = fmtUSD(n * calcPrice) + '/mês';
+    var monthly = n * 49.99;
+    if (calcPrice < 49.99) {
+      calcSave.textContent = 'Você economiza ' + fmtUSD((monthly - n * calcPrice) * 12) + ' por ano ' + calcLabel + ', comparado ao mensal.';
+    } else {
+      calcSave.textContent = 'No anual, os mesmos ' + n + (n === 1 ? ' celular sai' : ' celulares saem') + ' por ' + fmtUSD(n * 29.99) + '/mês.';
+    }
+  }
+  if (calcRange) {
+    calcRange.addEventListener('input', refreshCalc);
+    calcPlanBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        calcPlanBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        calcPrice = parseFloat(btn.getAttribute('data-price'));
+        calcLabel = btn.getAttribute('data-label');
+        refreshCalc();
+      });
+    });
+    refreshCalc();
+  }
+
+  /* ticker duplicado para loop contínuo */
+  var track = document.getElementById('tickerTrack');
+  if (track) track.innerHTML += track.innerHTML;
+})();
+</script>
 </body>
 </html>
