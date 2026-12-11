@@ -1626,5 +1626,16 @@
   if (track) track.innerHTML += track.innerHTML;
 })();
 </script>
+<script>
+// link de afiliado: guarda ?ref= e leva para o painel em todos os botões de entrar/alugar
+(function () {
+  var m = location.search.match(/[?&]ref=([A-Fa-f0-9]{8})/);
+  try { if (m) localStorage.setItem('blm_ref', m[1].toUpperCase()); var ref = localStorage.getItem('blm_ref'); } catch (e) { ref = m && m[1]; }
+  if (!ref) return;
+  document.querySelectorAll('a[href*="blacklive.workers.dev"]').forEach(function (a) {
+    var u = new URL(a.href); u.searchParams.set('ref', ref); a.href = u.toString();
+  });
+})();
+</script>
 </body>
 </html>
